@@ -5,8 +5,8 @@
 body{margin:0;font-family:system-ui,sans-serif;background:#f4f8ff;color:#172554}header{background:linear-gradient(120deg,#2563eb,#7c3aed);color:#fff;padding:20px;text-align:center}header a{color:#fff}
 main{max-width:720px;margin:auto;padding:16px}button,select,textarea{font:inherit;padding:10px 14px;border:2px solid #c7d2fe;border-radius:12px;background:#fff;color:#172554;margin:4px 4px 4px 0}button{cursor:pointer;font-weight:700}textarea{width:100%;box-sizing:border-box}
 section{background:#fff;border-radius:16px;padding:16px;margin:12px 0;box-shadow:0 4px 14px #1e3a8a1a}
-</style></head><body>
-<header><h1>Writing & Speaking</h1><a href="index.html">← Kamus</a> · <a href="akun.html">Masuk akun</a></header>
+</style><link rel="stylesheet" href="tema.css"></head><body>
+<header><h1>Writing & Speaking</h1><a href="index.html">← Dashboard</a> · <a href="akun.html">Masuk akun</a></header>
 <main>
 <section><h2>✏️ Susun Kata</h2><p id="arti">Memuat…</p><p id="susunan"></p><div id="kata"></div><p id="hasil" role="status"></p><button id="ulang">Ulangi</button> <button id="lain">Kalimat lain</button></section>
 <section><h2>🎤 Speaking</h2><p id="kalimat"></p><button id="dengar">🔊 Dengarkan</button> <button id="bicara">🎤 Ucapkan</button><p id="suara" role="status"></p></section>
@@ -77,4 +77,4 @@ $('kirim').onclick = async () => {
     baru();
   } catch { $('arti').textContent = 'Kalimat belum bisa dimuat.'; }
 })();
-</script></body></html>
+</script><script src="menu.js"></script></body></html>

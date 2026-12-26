@@ -6,8 +6,8 @@ body{margin:0;font-family:system-ui,sans-serif;background:#f4f8ff;color:#172554}
 main{max-width:720px;margin:auto;padding:16px}input,button,select{font:inherit;padding:10px 14px;border:2px solid #c7d2fe;border-radius:12px;background:#fff;color:#172554;margin:4px 0}button{cursor:pointer;font-weight:700}
 .kotak{overflow-x:auto}table{width:100%;border-collapse:collapse;background:#fff}td,th{border:1px solid #c7d2fe;padding:6px;text-align:left}
 .grafik{display:flex;gap:6px;align-items:flex-end;height:130px}.grafik div{flex:1;max-width:48px;text-align:center}.grafik span{display:block;background:#2563eb;border-radius:6px 6px 0 0}
-</style></head><body>
-<header><h1>Akun & Nilai</h1><a href="index.html">← Kamus</a> · <a href="kuis.html">Latihan Soal</a></header>
+</style><link rel="stylesheet" href="tema.css"></head><body>
+<header><h1>Akun & Nilai</h1><a href="index.html">← Dashboard</a> · <a href="kuis.html">Latihan Soal</a></header>
 <main>
 <form id="siswa"><h3>Siswa</h3><input id="nama" placeholder="Nama panggilan" maxlength="30" required> <select id="kelas" required><option value="">Pilih kelas</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select> <button>Masuk</button></form>
 <form id="masuk"><h3>Guru</h3><input id="u" placeholder="Username" autocomplete="username" required> <input id="p" type="password" placeholder="Password" autocomplete="current-password" required> <button>Masuk</button></form>
@@ -75,4 +75,4 @@ $('siswa').onsubmit = e => { e.preventDefault(); jalankan(async () => { const r 
 $('keluar').onclick = () => jalankan(async () => { await panggil({ aksi: 'keluar' }); setToken(''); semua = []; $('tabel').innerHTML = $('ringkas').innerHTML = ''; tampil(false); });
 $('ganti').onsubmit = e => { e.preventDefault(); jalankan(async () => { await panggil({ aksi: 'ganti', lama: $('lama').value, baru: $('baru').value }); setToken(''); e.target.reset(); tampil(false); $('info').textContent = 'Password diganti. Silakan masuk lagi.'; }); };
 if (token) jalankan(muat);
-</script></body></html>
+</script><script src="menu.js"></script></body></html>

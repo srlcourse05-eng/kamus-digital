@@ -5,8 +5,8 @@
 body{margin:0;font-family:system-ui,sans-serif;background:#f4f8ff;color:#172554}header{background:linear-gradient(120deg,#2563eb,#7c3aed);color:#fff;padding:20px;text-align:center}header a{color:#fff}
 main{max-width:720px;margin:auto;padding:16px}button,select{font:inherit;padding:10px 14px;border:2px solid #c7d2fe;border-radius:12px;background:#fff;color:#172554;cursor:pointer;margin:4px 4px 4px 0}
 article,fieldset{background:#fff;border:0;border-radius:16px;padding:16px;margin:12px 0;box-shadow:0 4px 14px #1e3a8a1a}img{max-width:100%;border-radius:12px}
-</style></head><body>
-<header><h1>English Grammar</h1><a href="index.html">← Kembali ke Kamus</a></header>
+</style><link rel="stylesheet" href="tema.css"></head><body>
+<header><h1>English Grammar</h1><a href="index.html">← Dashboard</a></header>
 <main><select id="kls" aria-label="Kelas"></select><div id="daftar"></div><p id="info" role="status">Memuat materi…</p><div id="isi"></div></main>
 <script src="config.js"></script>
 <script>
@@ -50,4 +50,4 @@ $('daftar').onclick = e => { const b = e.target.closest('button'); if (b) buka(d
     $('info').textContent = 'Materi belum bisa dimuat. Periksa config.js dan versi deployment, lalu muat ulang.';
   }
 })();
-</script></body></html>
+</script><script src="menu.js"></script></body></html>
