@@ -1,6 +1,8 @@
 <!DOCTYPE html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Kelas 1 – MY ENGLISH WORLD</title><link rel="stylesheet" href="tema.css">
 <style>.tab{margin:4px;padding:10px 18px;border-radius:20px;border:2px solid #2563eb;background:#fff;font:700 1rem inherit;cursor:pointer}.tab.on{background:#2563eb;color:#fff}.apel{width:22px;height:22px}div.gbr{height:auto;min-height:110px}input{font:inherit;padding:10px;border-radius:12px;border:2px solid #c7d2fe}</style></head><body>
 <main class="wadah"><h1>Kelas 1</h1><div id="semester"></div><div class="petak" id="unit"></div><div id="isi"></div></main>
+<script src="gambar3d.js"></script>
+<script src="kelas3d.js"></script>
 <script>
 // [semester, judul, gambar sampul, penjelasan, "Inggris|arti|gambar|contoh;..."]
 const U = [
@@ -16,7 +18,7 @@ const U = [
 [2, 'Fruits', 'mango', 'Buah, I like… dan I have…', 'apple|apel|apple|I like apples.;banana|pisang|banana|I like bananas.;mango|mangga|mango|I have a mango.;watermelon|semangka|watermelon|I have a watermelon.']
 ];
 const $ = id => document.getElementById(id);
-const gambar = g => g[0] === '#' ? `<div class="gbr"><div style="width:90px;height:90px;border-radius:20px;background:${g}"></div></div>` : /^n\d+$/.test(g) ? `<div class="gbr">${'<img class="apel" src="img/apple.svg" alt="">'.repeat(+g.slice(1))}</div>` : `<img class="gbr" src="img/${g}.svg" alt="ilustrasi">`;
+const gambar = g => gambarKelas(g);
 const acak = a => a.map(x => [Math.random(), x]).sort((p, q) => p[0] - q[0]).map(p => p[1]);
 const ucap = t => { if (!window.speechSynthesis) return; speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(t); u.lang = 'en-US'; u.rate = .75; speechSynthesis.speak(u); };
 let bintang = {}; try { bintang = JSON.parse(localStorage.getItem('bintang1')) || {}; } catch {}

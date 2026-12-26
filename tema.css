@@ -7,3 +7,16 @@ header{border-radius:0 0 28px 28px}
 .ubin:hover,.ubin:focus-visible{transform:translateY(-3px);border-color:#2563eb}.ubin img,.gbr{width:100%;height:110px;object-fit:contain}
 .gbr{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;align-content:center;gap:5px;font-size:3rem}.titik{width:20px;height:20px;border-radius:50%;background:#2563eb}
 .pilih-kelas{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;padding:12px}.pilih-kelas a{padding:8px 16px;border:2px solid #2563eb;border-radius:20px;background:#fff;color:#1e3a8a;font-weight:700;text-decoration:none}.pilih-kelas a.aktif{background:#2563eb;color:#fff}
+
+.petak{grid-template-columns:repeat(auto-fill,minmax(170px,1fr));align-items:stretch}
+button.ubin,a.ubin{display:flex;flex-direction:column;align-items:center;gap:4px;line-height:1.35;font-size:1.05rem;overflow-wrap:anywhere}
+.ubin br{display:none}.ubin small{color:#475569;font-weight:400}.ubin i{margin-top:auto;padding-top:8px;border-top:1px dashed #c7d2fe;width:100%;font-weight:400;font-size:.95rem}
+div.gbr{width:100%;height:140px;min-height:0;flex:none;margin-bottom:6px;border-radius:16px;overflow:hidden;flex-wrap:nowrap;gap:6px;background:radial-gradient(circle at 35% 25%,#fff,#dbeafe 75%,#bfdbfe);box-shadow:inset 0 -6px 12px #1e3a8a1f}
+.ubin div.gbr img,div.gbr img{width:auto;height:110px;max-width:100%;filter:drop-shadow(0 6px 4px #1e3a8a40)}
+div.gbr .banyak{display:flex;flex-wrap:wrap;justify-content:center;align-content:center;gap:4px;max-width:150px}
+div.gbr img.kecil,.ubin div.gbr img.kecil{width:24px;height:24px}
+div.gbr img.u0{height:95px;max-width:50%}div.gbr img.u1{height:55px;max-width:30%}div.gbr img.u2{height:35px;max-width:20%}
+#latihan>p,#latihan h3{text-align:center}#latihan>div[style]{margin:0 auto}#latihan>.petak{max-width:640px;margin:12px auto}
+#isi h2{margin-top:28px}
+button.ubin,a.ubin{font-weight:700;font-size:1.15rem}.ubin small{font-size:.9rem}
+div.gbr img.kecil,.ubin div.gbr img.kecil{width:30px;height:30px}div.gbr .banyak{max-width:170px}
