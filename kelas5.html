@@ -1,0 +1,65 @@
+<!DOCTYPE html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Kelas 5 – MY ENGLISH WORLD</title><link rel="stylesheet" href="tema.css">
+<style>.tab{margin:4px;padding:10px 18px;border-radius:20px;border:2px solid #2563eb;background:#fff;font:700 1rem inherit;cursor:pointer}.tab.on{background:#2563eb;color:#fff}.apel{width:22px;height:22px}div.gbr{height:auto;min-height:110px}input{font:inherit;padding:10px;border-radius:12px;border:2px solid #c7d2fe}</style></head><body>
+<main class="wadah"><h1>Kelas 5</h1><div id="semester"></div><div class="petak" id="unit"></div><div id="isi"></div></main>
+<script>
+// [semester, judul, gambar sampul, penjelasan, "Inggris|arti|gambar|contoh;..."]
+const U = [[1, "Unit 1: What Delicious Bakso!", "bakso", "Rasa makanan dan How does it taste?", "sweet|manis|icecream|The ice cream is sweet.;salty|asin|salt|The soup is salty.;sour|asam|lemon|The lemon is sour.;bitter|pahit|coffee|The coffee is bitter.;spicy|pedas|chili|The bakso is spicy.", "How does it ___?|taste|tastes;The lemon ___ sour.|tastes|taste"], [1, "Unit 2: I Want an Ice Cream Cone", "icecream", "Takaran dan wadah", "a bowl of noodles|semangkuk mi|noodles|I want a bowl of noodles.;a plate of rice|sepiring nasi|rice|I want a plate of rice.;a glass of water|segelas air|water|I want a glass of water.;a cup of coffee|secangkir kopi|coffee|He wants a cup of coffee.;a loaf of bread|sebongkah roti|bread|She buys a loaf of bread.;a bar of chocolate|sebatang cokelat|chocolate|I want a bar of chocolate.;a slice of cake|seiris kue|cake|I want a slice of cake.", "a ___ of tea|cup|loaf;a ___ of bread|loaf|glass;a ___ of soup|bowl|bar"], [1, "Unit 3: How Much Is It?", "p10", "Harga dan daftar menu", "five thousand rupiah|Rp5.000|p5|The coffee is five thousand rupiah.;ten thousand rupiah|Rp10.000|p10|The rice is ten thousand rupiah.;fifteen thousand rupiah|Rp15.000|p15|The noodles are fifteen thousand rupiah.;three thousand rupiah|Rp3.000|p3|The water is three thousand rupiah.;twelve thousand rupiah|Rp12.000|p12|The fried chicken is twelve thousand rupiah.", "How ___ is it?|much|many;How much ___ the noodles?|are|is;How much ___ the coffee?|is|are"], [1, "Unit 4: I've Got a Stomachache", "stomachache", "Keluhan kesehatan. I have, he/she has", "stomachache|sakit perut|stomachache|I have a stomachache.;headache|sakit kepala|headache|She has a headache.;toothache|sakit gigi|toothache|He has a toothache.;fever|demam|fever|I have a fever.;cough|batuk|cough|He has a cough.;cold|pilek|cold|She has a cold.", "I ___ a fever.|have|has;She ___ a headache.|has|have;I've ___ a cough.|got|get"], [1, "Unit 5: What a Nice Skirt!", "skirt", "Pakaian dan is/are wearing", "t-shirt|kaus|tshirt|He is wearing a t-shirt.;trousers|celana panjang|trousers|He is wearing trousers.;skirt|rok|skirt|She is wearing a skirt.;uniform|seragam|uniform|They are wearing uniforms.;hat|topi|hat|She is wearing a hat.;shoes|sepatu|shoes|I am wearing shoes.", "She ___ wearing a skirt.|is|are;They ___ wearing uniforms.|are|is;What a ___ skirt!|nice|nicely"], [2, "Unit 6: Parts of Our Body", "eyes", "Bagian tubuh dan fungsinya", "eyes|mata|eyes|We use our eyes to see.;ears|telinga|ears|We use our ears to listen.;nose|hidung|nose|We use our nose to smell.;hands|tangan|hand|We use our hands to hold.;mouth|mulut|mouth|We use our mouth to speak.;legs|kaki|leg|We use our legs to walk.", "We use our eyes to ___.|see|smell;We use our ears to ___.|listen|hold;We use our nose to ___.|smell|see;We use our hands to ___.|hold|listen"], [2, "Unit 7: How Tall Are You?", "tall", "Kata sifat dan lawan katanya", "tall|tinggi|tall|He is tall.;short|pendek|short|He is short.;old|tua|grandfather|My grandfather is old.;young|muda|boy|The boy is young.;fast|cepat|car|The car is fast.;slow|lambat|turtle|The turtle is slow.;expensive|mahal|p15|It is expensive.;cheap|murah|p3|It is cheap.", "The opposite of tall is ___.|short|old;The opposite of fast is ___.|slow|cheap;The opposite of expensive is ___.|cheap|young;How ___ are you?|tall|taller"], [2, "Unit 8: Taller Than the Deer", "c1", "Comparative: kata sifat + -er + than", "The giraffe is taller than the deer.|Jerapah lebih tinggi daripada rusa.|c1|The giraffe is taller than the deer.;The elephant is bigger than the cat.|Gajah lebih besar daripada kucing.|c2|The elephant is bigger than the cat.;The mountain is higher than the house.|Gunung lebih tinggi daripada rumah.|c3|The mountain is higher than the house.", "A car is ___ than a bike.|faster|fast;A turtle is slower ___ a rabbit.|than|then;An ant is ___ than a cat.|smaller|smallest"], [2, "Unit 9: The Elephant is the Biggest", "s1", "Superlative: the + kata sifat + -est", "The elephant is the biggest.|Gajah paling besar.|s1|The elephant is the biggest.;The giraffe is the tallest.|Jerapah paling tinggi.|s2|The giraffe is the tallest.;The ship is the biggest.|Kapal paling besar.|s3|The ship is the biggest.", "The giraffe is the ___.|tallest|taller;The cat is the ___ of the three.|smallest|smaller;A plane is the ___.|fastest|most fast;She is ___ tallest girl.|the|a"], [2, "Unit 10: I Like Playing Balap Karung", "sackrace", "Bulan, tanggal, dan hari nasional", "January|Januari|m0|My birthday is in January.;February|Februari|m1|My birthday is in February.;March|Maret|m2|My birthday is in March.;April|April|m3|My birthday is in April.;May|Mei|m4|My birthday is in May.;June|Juni|m5|My birthday is in June.;July|Juli|m6|My birthday is in July.;August|Agustus|m7|My birthday is in August.;September|September|m8|My birthday is in September.;October|Oktober|m9|My birthday is in October.;November|November|m10|My birthday is in November.;December|Desember|m11|My birthday is in December.;first|pertama|o1|Today is the first of May.;second|kedua|o2|It is the second of May, National Education Day.;third|ketiga|o3|It is the third of June.;seventeenth|ketujuh belas|o17|Independence Day is on the seventeenth of August.;Independence Day|Hari Kemerdekaan|flag|We celebrate Independence Day in August.;sack race|balap karung|sackrace|I like playing balap karung.", "Independence Day is on August ___.|17th|7th;Heroes' Day is in ___.|November|October;The month after March is ___.|April|May;I like ___ balap karung.|playing|play"]];
+const $ = id => document.getElementById(id);
+const gambar = g => g[0] === '#' ? `<div class="gbr"><div style="width:90px;height:90px;border-radius:20px;background:${g}"></div></div>` : /^\d+x/.test(g) ? `<div class="gbr">${`<img class="apel" src="img/${g.split('x')[1]}.svg" alt="">`.repeat(parseInt(g))}</div>` : `<img class="gbr" src="img/${g}.svg" alt="ilustrasi">`;
+const acak = a => a.map(x => [Math.random(), x]).sort((p, q) => p[0] - q[0]).map(p => p[1]);
+const ucap = t => { if (!window.speechSynthesis) return; speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(t); u.lang = 'en-US'; u.rate = .75; speechSynthesis.speak(u); };
+let bintang = {}; try { bintang = JSON.parse(localStorage.getItem('bintang5')) || {}; } catch {}
+let sem = 1, aktif, kata, soal, no, skor;
+function daftar() {
+  $('semester').innerHTML = [1, 2].map(s => `<button class="tab${s === sem ? ' on' : ''}" data-sem="${s}">Semester ${s} (${s === 1 ? 'Ganjil' : 'Genap'})</button>`).join('');
+  $('unit').innerHTML = U.map((u, i) => u[0] !== sem ? '' : `<button class="ubin" data-unit="${i}">${gambar(u[2])}${u[1]}<br><small>${u[3]}</small><br>${'⭐'.repeat(bintang[i] || 0)}</button>`).join('');
+}
+function buka(i) {
+  aktif = i; const u = U[i];
+  kata = u[4].split(';').map(x => x.split('|'));
+  $('isi').innerHTML = `<h2>${u[1]}</h2><p>${u[3]}. Tekan gambar untuk mendengar.</p><div class="petak">${kata.map((k, j) => `<button class="ubin" data-kata="${j}">${gambar(k[2])}${k[0]}<br><small>${k[1]}</small>${k[3] !== k[0] ? `<br><i>${k[3]}</i>` : ''}</button>`).join('')}</div>`
+    + (u[1] === 'Self Introduction' ? '<h3>Sekarang giliranmu</h3><input id="nama" maxlength="20" placeholder="Namamu" aria-label="Namamu"> <button class="tab" data-kenal>🔊 Perkenalkan</button><p id="kalimat"></p>' : '')
+    + '<h2>Latihan</h2><div id="latihan"><button class="tab" data-mulai>Mulai latihan</button></div>';
+  $('isi').scrollIntoView();
+}
+function tampil() {
+  const s = soal[no];
+  if (!s) {
+    const b = skor === soal.length ? 3 : skor >= soal.length / 2 ? 2 : 1;
+    bintang[aktif] = Math.max(b, bintang[aktif] || 0); try { localStorage.setItem('bintang5', JSON.stringify(bintang)); } catch {}
+    daftar(); $('latihan').innerHTML = `<h3>${'⭐'.repeat(b)} ${skor} dari ${soal.length} benar</h3><button class="tab" data-mulai>Main lagi</button>`; return;
+  }
+  if (typeof s === 'string') {
+    const [q, benar, salah] = s.split('|');
+    $('latihan').innerHTML = `<p>Soal ${no + 1}/${soal.length}: Pilih kata yang tepat.</p><h3>${q}</h3><div class="petak">${acak([benar, salah]).map(o => `<button class="ubin" data-isian="${o}">${o}</button>`).join('')}</div><p id="umpan" role="status"></p>`;
+    return;
+  }
+  const dengar = no % 2 === 1;
+  const opsi = acak([s, ...acak(kata.filter(k => k !== s)).slice(0, 2)]);
+  $('latihan').innerHTML = `<p>Soal ${no + 1}/${soal.length}: ${dengar ? 'Dengarkan, lalu pilih gambarnya.' : 'Lihat gambar, pilih yang tepat.'}</p>` + (dengar ? '<button class="tab" data-putar>🔊 Putar</button>' : `<div style="max-width:240px">${gambar(s[2])}</div>`)
+    + `<div class="petak">${opsi.map(o => `<button class="ubin" data-jawab="${kata.indexOf(o)}">${dengar ? gambar(o[2]) : o[0]}</button>`).join('')}</div><p id="umpan" role="status"></p>`;
+  if (dengar) ucap(s[0]);
+}
+document.addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return; const d = b.dataset;
+  if (d.sem) { sem = +d.sem; $('isi').innerHTML = ''; daftar(); }
+  else if (d.unit) buka(+d.unit);
+  else if (d.kata) ucap(kata[d.kata][0] + '. ' + (kata[d.kata][3] !== kata[d.kata][0] ? kata[d.kata][3] : ''));
+  else if ('kenal' in d) { const n = $('nama').value.trim(); if (!n) return; const t = `Hi, I am ${n}. My name is ${n}.`; $('kalimat').textContent = t; ucap(t); }
+  else if ('mulai' in d) { const u = U[aktif], tulis = u[5] ? acak(u[5].split(';')) : []; let lihat = u[6] ? [] : acak(kata).slice(0, 6); if (!u[6] && lihat.length < 4) lihat = [...lihat, ...acak(kata)]; soal = [...lihat, ...tulis]; no = 0; skor = 0; tampil(); }
+  else if ('putar' in d) ucap(soal[no][0]);
+  else if (d.isian) {
+    const benar = soal[no].split('|')[1]; if (d.isian === benar) skor++;
+    $('umpan').textContent = d.isian === benar ? '✅ Great!' : '💪 Jawabannya: ' + benar;
+    document.querySelectorAll('[data-isian]').forEach(x => x.disabled = true);
+    const sekarang = soal; setTimeout(() => { if (soal === sekarang && $('latihan')) { no++; tampil(); } }, 1500);
+  }
+  else if (d.jawab) {
+    const benar = kata[d.jawab] === soal[no]; if (benar) skor++;
+    $('umpan').textContent = benar ? '✅ Great!' : '💪 Jawabannya: ' + soal[no][0];
+    document.querySelectorAll('[data-jawab]').forEach(x => x.disabled = true);
+    const sekarang = soal; setTimeout(() => { if (soal === sekarang && $('latihan')) { no++; tampil(); } }, 1500);
+  }
+});
+daftar();
+</script><script src="menu.js"></script></body></html>
