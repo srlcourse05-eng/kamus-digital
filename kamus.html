@@ -14,12 +14,12 @@ button{cursor:pointer;font-weight:700}button:hover{border-color:#2563eb}:focus-v
 dialog{border:0;border-radius:20px;width:min(440px,92vw);padding:20px}dialog::backdrop{background:#0f172acc}
 table{width:100%;border-collapse:collapse}td{border:1px solid #c7d2fe;padding:6px}
 </style><link rel="stylesheet" href="tema.css"></head><body>
-<header><h1>MY ENGLISH WORLD</h1><p>Digital Dictionary &amp; Interactive Learning Platform</p><p><i>Learn English Every Day, Grow with Confidence.</i></p><p><a href="grammar.html" style="color:#fff;font-weight:700">📘 Belajar Grammar →</a> &nbsp; <a href="kuis.html" style="color:#fff;font-weight:700">📝 Latihan, Reading & Listening →</a> &nbsp; <a href="tulis.html" style="color:#fff;font-weight:700">✏️ Writing & Speaking →</a> &nbsp; <a href="akun.html" style="color:#fff;font-weight:700">👤 Akun & Nilai</a></p></header>
+<header><h1>MY ENGLISH WORLD</h1><p>Digital Dictionary &amp; Interactive Learning Platform</p><p><i>Learn English Every Day, Grow with Confidence.</i></p></header>
 <main>
 <div class="bar">
 <input id="q" type="search" placeholder="Cari kata…" aria-label="Cari kata">
 <button id="arah">Inggris → Indonesia</button>
-<select id="kat" aria-label="Kategori"></select><select id="kls" aria-label="Kelas"></select>
+<select id="kat" aria-label="Kategori"></select>
 <select id="jns" aria-label="Jenis kata"></select><select id="az" aria-label="Huruf awal"></select>
 <button id="fav">★ Favorit</button><button id="kartu">Flashcard</button><button id="tebak">Tebak Gambar</button>
 </div>
@@ -30,12 +30,13 @@ table{width:100%;border-collapse:collapse}td{border:1px solid #c7d2fe;padding:6p
 </main>
 <dialog id="dlg"></dialog>
 <script src="config.js"></script>
+<script src="words.js"></script>
 <script>
 const $ = id => document.getElementById(id);
 const esc = s => String(s || '').replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
 const baca = k => { try { return JSON.parse(localStorage.getItem(k)) || []; } catch { return []; } };
 const simpan = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} };
-let data = [], favorit = baca('fav'), riwayat = baca('riw'), batas = 24, soalFav = false, enId = true;
+let data = [], favorit = baca('fav'), riwayat = baca('riw'), batas = 48, soalFav = false, enId = true;
 const depan = w => enId ? w.English : w.Indonesia;
 const balik = w => enId ? w.Indonesia : w.English;
 function urlGambar(u) {
@@ -43,10 +44,21 @@ function urlGambar(u) {
   if (m) return 'https://drive.google.com/thumbnail?id=' + m[1] + '&sz=w600';
   return /^https:\/\//.test(u) ? u : '';
 }
-const PUNYA = ['dog','fish','milk','bread','egg','pencil','bag','chair','apple','banana','carrot','cat','elephant','grandmother','book','red','seven','good morning','go','write','study','read','swim','run','bed','house','ball','airplane','mountain','doctor','rain','computer','library','tree'];
-const sumberGambar = w => { const k = String(w.English).toLowerCase(); return urlGambar(w.GambarURL) || (PUNYA.includes(k) ? 'img/' + k.replace(/ /g, '-') + '.svg' : ''); };
-const kosong = '<div class="pic">Gambar perlu dilengkapi</div>';
-const gambar = w => sumberGambar(w) ? `<img class="pic" src="${esc(sumberGambar(w))}" alt="${esc(w.AltText || w.English)}" onerror="this.outerHTML=kosong">` : kosong;
+const ALIAS = { 'plane': 'airplane', 't-shirt': 'tshirt', 'refrigerator': 'fridge', 'television': 'tv', 'eye': 'eyes', 'ear': 'ears', 'juice': 'juice', 'egg': 'egg', 'ice cream': 'icecream', 'classroom': 'classroom' };
+const sumberGambar = w => {
+  if (urlGambar(w.GambarURL)) return urlGambar(w.GambarURL);
+  const k = String(w.English).toLowerCase();
+  if (k === 'cold' && w.JenisKata === 'adjective') return '';
+  const n = [ALIAS[k], k.replace(/ /g, '-'), k.replace(/ /g, '')].find(x => x && PUNYA.includes(x));
+  return n ? 'img/' + n + '.svg' : '';
+};
+const WARNA = { red: '#dc2626', blue: '#2563eb', yellow: '#facc15', green: '#16a34a', black: '#111827', white: '#ffffff', brown: '#92400e', purple: '#7c3aed', pink: '#f472b6', gray: '#9ca3af' };
+const KELOMPOK = [['Diri Sendiri & Keseharian', ['Body & Health', 'Family & People', 'Clothing', 'Daily Routines']], ['Rumah & Makanan', ['Home', 'Food & Drink']], ['Sekolah, Pekerjaan & Kota', ['School', 'Jobs', 'Places', 'Transportation']], ['Alam, Waktu & Konsep Dasar', ['Animals & Plants', 'Nature & Weather', 'Numbers, Time & Shapes', 'Basic Words']], ['Hobi & Olahraga', ['Sports', 'Hobbies']]];
+const LAMA = { 'Food and Drinks': 'Food & Drink', 'Fruits and Vegetables': 'Food & Drink', 'Family Members': 'Family & People', 'Animals': 'Animals & Plants', 'School Objects': 'School', 'House and Furniture': 'Home', 'Colors': 'Numbers, Time & Shapes', 'Numbers': 'Numbers, Time & Shapes', 'Jobs and Professions': 'Jobs', 'Nature': 'Nature & Weather', 'Weather': 'Nature & Weather', 'Sports and Hobbies': 'Sports', 'Technology': 'Hobbies', 'Expressions and Greetings': 'Basic Words', 'Verbs': 'Basic Words' };
+const kosong = '';
+const visual = w => WARNA[w.English] ? `<div class="pic" style="background:${WARNA[w.English]};border:2px solid #c7d2fe"></div>` : w.JenisKata === 'number' ? `<div class="pic" style="font-size:2.5rem;font-weight:800;color:#1e3a8a">${ANGKA[w.English] ?? ''}</div>` : '';
+const ANGKA = Object.fromEntries(KATA.filter(k => k[3] === 'number').map((k, i) => [k[0], i <= 20 ? i : i < 28 ? (i - 18) * 10 : i === 28 ? 100 : 1000]));
+const gambar = w => visual(w) || (sumberGambar(w) ? `<img class="pic" src="${esc(sumberGambar(w))}" alt="${esc(w.AltText || w.English)}" onerror="this.outerHTML=kosong">` : kosong);
 function ucap(teks, audio) {
   if (/^https:\/\//.test(audio || '')) return new Audio(audio).play().catch(() => ucap(teks));
   if (!window.speechSynthesis) return alert('Browser ini belum mendukung suara.');
@@ -57,7 +69,6 @@ function tersaring() {
   const q = $('q').value.trim().toLowerCase();
   return data.filter(w => (!q || depan(w).toLowerCase().includes(q))
     && (!$('kat').value || w.Kategori === $('kat').value)
-    && (!$('kls').value || w.Kelas === $('kls').value)
     && (!$('jns').value || w.JenisKata === $('jns').value)
     && (!$('az').value || depan(w).toUpperCase().startsWith($('az').value))
     && (!soalFav || favorit.includes(w.ID)))
@@ -73,9 +84,9 @@ function tampil() {
 function buka(html) { $('dlg').innerHTML = html + '<p><button data-tutup>Tutup</button></p>'; if (!$('dlg').open) $('dlg').showModal(); }
 function detail(w) {
   riwayat = [w.ID, ...riwayat.filter(i => i !== w.ID)].slice(0, 5); simpan('riw', riwayat);
-  buka(`${gambar(w)}<h2>${esc(w.English)} <small>${esc(w.Fonetik)}</small></h2><p><b>${esc(w.Indonesia)}</b> · ${esc(w.JenisKata)} · Kelas ${esc(w.Kelas)}<br>${esc(w.Kategori)} ${esc(w.Subkategori)}</p>
+  buka(`${gambar(w)}<h2>${esc(w.English)} <small>${esc(w.Fonetik)}</small></h2><p><b>${esc(w.Indonesia)}</b> · ${esc(w.JenisKata)}<br>${esc(w.Kategori)} ${esc(w.Subkategori)}</p>
   ${w.V2 ? `<table><tr><td>V1</td><td>${esc(w.English)}</td></tr><tr><td>V2</td><td>${esc(w.V2)}</td></tr><tr><td>V3</td><td>${esc(w.V3)}</td></tr><tr><td>V-ing</td><td>${esc(w.Ving)}</td></tr></table><p>${esc(w.Beraturan)} verb</p>` : ''}
-  <p>${esc(w.Contoh)}<br><i>${esc(w.ArtiContoh)}</i></p><button data-ucap="${esc(w.ID)}">🔊 Kata</button> <button data-kalimat="${esc(w.ID)}">🔊 Kalimat</button> <button data-fav="${esc(w.ID)}">${favorit.includes(w.ID) ? '★ Hapus favorit' : '☆ Favorit'}</button>`);
+  ${w.Contoh ? `<p>${esc(w.Contoh)}<br><i>${esc(w.ArtiContoh)}</i></p>` : ''}<button data-ucap="${esc(w.ID)}">🔊 Kata</button> ${w.Contoh ? `<button data-kalimat="${esc(w.ID)}">🔊 Kalimat</button>` : ''} <button data-fav="${esc(w.ID)}">${favorit.includes(w.ID) ? '★ Hapus favorit' : '☆ Favorit'}</button>`);
 }
 const acak = a => a.map(x => [Math.random(), x]).sort((p, q) => p[0] - q[0]).map(p => p[1]);
 let dek = [], no = 0, skor = 0, mode = '';
@@ -109,27 +120,29 @@ document.addEventListener('click', e => {
     document.querySelectorAll('[data-opsi]').forEach(x => x.disabled = true);
   }
 });
-$('arah').onclick = () => { enId = !enId; $('arah').textContent = enId ? 'Inggris → Indonesia' : 'Indonesia → Inggris'; batas = 24; tampil(); };
+$('arah').onclick = () => { enId = !enId; $('arah').textContent = enId ? 'Inggris → Indonesia' : 'Indonesia → Inggris'; batas = 48; tampil(); };
 $('fav').onclick = () => { soalFav = !soalFav; $('fav').classList.toggle('on', soalFav); tampil(); };
 $('kartu').onclick = () => mulai('kartu');
 $('tebak').onclick = () => mulai('tebak');
-$('lagi').onclick = () => { batas += 24; tampil(); };
-['q', 'kat', 'kls', 'jns', 'az'].forEach(i => $(i).oninput = () => { batas = 24; tampil(); });
+$('lagi').onclick = () => { batas += 48; tampil(); };
+['q', 'kat', 'jns', 'az'].forEach(i => $(i).oninput = () => { batas = 48; tampil(); });
 function isi(id, label, arr) { $(id).innerHTML = `<option value="">${label}</option>` + arr.map(v => `<option>${esc(v)}</option>`).join(''); }
-async function muat() {
-  $('info').textContent = 'Memuat kamus…';
-  try {
-    if (!API_URL.startsWith('https://')) throw new Error('API_URL di config.js belum diisi.');
-    const r = await (await fetch(API_URL)).json();
-    if (!r.ok) throw new Error(r.pesan);
-    data = r.data;
+const dasar = KATA.map(([English, Indonesia, Kategori, JenisKata, V2, V3, Ving, Beraturan], i) => ({ ID: 'K' + i, English, Indonesia, Kategori, JenisKata, V2, V3, Ving, Beraturan, Contoh: '', ArtiContoh: '' }));
+function susun(tambahan) {
+  const peta = new Map(dasar.map(w => [w.English.toLowerCase() + '|' + w.JenisKata, w]));
+  tambahan.forEach(w => { const k = w.English.toLowerCase() + '|' + w.JenisKata; peta.set(k, { ...peta.get(k), ...w, Kategori: peta.get(k)?.Kategori || LAMA[w.Kategori] || 'Basic Words' }); });
+  data = [...peta.values()];
     const unik = k => [...new Set(data.map(w => w[k]).filter(Boolean))].sort();
-    isi('kat', 'Semua kategori', unik('Kategori')); isi('kls', 'Semua kelas', unik('Kelas'));
+    $('kat').innerHTML = '<option value="">Semua kategori</option>' + KELOMPOK.map(([g, a]) => `<optgroup label="${esc(g)}">${a.map(k => `<option value="${esc(k)}">${esc(k)} (${data.filter(w => w.Kategori === k).length})</option>`).join('')}</optgroup>`).join('');
     isi('jns', 'Semua jenis kata', unik('JenisKata')); isi('az', 'A–Z', [...'ABCDEFGHIJKLMNOPQRSTUVWXYZ']);
-    tampil();
-  } catch (err) {
-    $('info').innerHTML = 'Kamus belum bisa dimuat. ' + esc(err.message) + ' <button onclick="muat()">Coba lagi</button>';
-  }
+  tampil();
+}
+async function muat() {
+  susun([]);
+  try {
+    const r = await (await fetch(API_URL)).json();
+    if (r.ok) susun(r.data);
+  } catch {}
 }
 muat();
 </script><script src="menu.js"></script></body></html>
