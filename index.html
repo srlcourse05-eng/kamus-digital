@@ -43,8 +43,10 @@ function urlGambar(u) {
   if (m) return 'https://drive.google.com/thumbnail?id=' + m[1] + '&sz=w600';
   return /^https:\/\//.test(u) ? u : '';
 }
+const PUNYA = ['apple','banana','carrot','cat','elephant','grandmother','book','red','seven','good morning','go','write','study','read','swim','run','bed','house','ball','airplane','mountain','doctor','rain','computer','library','tree'];
+const sumberGambar = w => { const k = String(w.English).toLowerCase(); return urlGambar(w.GambarURL) || (PUNYA.includes(k) ? 'img/' + k.replace(/ /g, '-') + '.svg' : ''); };
 const kosong = '<div class="pic">Gambar perlu dilengkapi</div>';
-const gambar = w => urlGambar(w.GambarURL) ? `<img class="pic" loading="lazy" src="${esc(urlGambar(w.GambarURL))}" alt="${esc(w.AltText || w.English)}" onerror="this.outerHTML=kosong">` : kosong;
+const gambar = w => sumberGambar(w) ? `<img class="pic" src="${esc(sumberGambar(w))}" alt="${esc(w.AltText || w.English)}" onerror="this.outerHTML=kosong">` : kosong;
 function ucap(teks, audio) {
   if (/^https:\/\//.test(audio || '')) return new Audio(audio).play().catch(() => ucap(teks));
   if (!window.speechSynthesis) return alert('Browser ini belum mendukung suara.');
@@ -80,7 +82,7 @@ let dek = [], no = 0, skor = 0, mode = '';
 function mulai(m) {
   mode = m; no = 0; skor = 0;
   dek = acak(tersaring().filter(w => m === 'kartu' || urlGambar(w.GambarURL))).slice(0, 10);
-  if (m === 'tebak' && data.filter(w => urlGambar(w.GambarURL)).length < 4) return buka('<p>Tebak Gambar butuh minimal 4 kata bergambar. Guru bisa mengisi kolom GambarURL.</p>');
+  if (m === 'tebak' && data.filter(sumberGambar).length < 4) return buka('<p>Tebak Gambar butuh minimal 4 kata bergambar. Guru bisa mengisi kolom GambarURL.</p>');
   if (!dek.length) return buka('<p>Belum ada kata yang cocok dengan filter ini.</p>');
   soal();
 }

@@ -28,7 +28,9 @@ function tampilMateri() {
   speechSynthesis?.cancel();
   $('isi').innerHTML = ''; $('kirim').hidden = true; $('info').textContent = ''; $('kls').hidden = !!m;
   if (!m) { $('bacaan').innerHTML = ''; return; }
-  const gambar = /^https:\/\//.test(m.GambarURL) ? `<img src="${esc(m.GambarURL)}" alt="Ilustrasi ${esc(m.Judul)}" style="max-width:100%" onerror="this.remove()">` : '<p><small>Ilustrasi perlu dilengkapi</small></p>';
+  const lokal = { M1: 'go', M2: 'swim', M3: 'cat', M4: 'tree' }[m.ID];
+  const sumber = /^https:\/\//.test(m.GambarURL) ? m.GambarURL : lokal ? `img/${lokal}.svg` : '';
+  const gambar = sumber ? `<img width="160" src="${esc(sumber)}" alt="Ilustrasi ${esc(m.Judul)}" style="max-width:100%" onerror="this.remove()">` : '<p><small>Ilustrasi perlu dilengkapi</small></p>';
   $('bacaan').innerHTML = `<h2>${esc(m.Judul)}</h2>${gambar}` + (m.Jenis === 'listening' ? '<button id="putar">🔊 Putar</button> <button id="stop">⏹ Berhenti</button><p id="naskah" hidden></p>' : '<p id="naskah"></p>');
   $('naskah').textContent = m.Teks;
   if (m.Jenis !== 'listening') return;

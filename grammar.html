@@ -20,7 +20,9 @@ function daftar() {
 }
 function buka(t) {
   soal = String(t.Latihan).split('\n').filter(b => b.includes('|')).map(b => { const [q, benar, ...salah] = b.split('|'); return { q, benar, opsi: acak([benar, ...salah]) }; });
-  const gambar = /^https:\/\//.test(t.GambarURL) ? `<img src="${esc(t.GambarURL)}" alt="Ilustrasi ${esc(t.Judul)}" onerror="this.remove()">` : '<p><small>Ilustrasi perlu dilengkapi</small></p>';
+  const lokal = { G1: 'doctor', G2: 'ball', G3: 'study', G4: 'grandmother', G5: 'airplane', G6: 'elephant' }[t.ID];
+  const sumber = /^https:\/\//.test(t.GambarURL) ? t.GambarURL : lokal ? `img/${lokal}.svg` : '';
+  const gambar = sumber ? `<img width="160" src="${esc(sumber)}" alt="Ilustrasi ${esc(t.Judul)}" onerror="this.remove()">` : '<p><small>Ilustrasi perlu dilengkapi</small></p>';
   $('isi').innerHTML = `<article>${gambar}<h2>${esc(t.Judul)}</h2><p>${esc(t.Fungsi)}</p><p><b>Kapan:</b> ${esc(t.Kapan)}</p>
   <p><b>(+)</b> ${esc(t.Positif)}<br><b>(−)</b> ${esc(t.Negatif)}<br><b>(?)</b> ${esc(t.Tanya)}</p><p><b>Contoh:</b> ${esc(t.Contoh)}<br><i>${esc(t.Arti)}</i></p><p><b>Awas keliru:</b> ${esc(t.KesalahanUmum)}</p></article>
   <h3>Latihan</h3>${soal.map((s, i) => `<fieldset><legend>${i + 1}. ${esc(s.q)}</legend>${s.opsi.map(o => `<label><input type="radio" name="s${i}" value="${esc(o)}"> ${esc(o)}</label><br>`).join('')}<p id="h${i}"></p></fieldset>`).join('')}<button id="cek">Periksa jawaban</button><p id="skor" role="status"></p>`;
