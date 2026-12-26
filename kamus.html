@@ -24,7 +24,7 @@ table{width:100%;border-collapse:collapse}td{border:1px solid #c7d2fe;padding:6p
 <select id="jns" aria-label="Jenis kata"></select><select id="az" aria-label="Huruf awal"></select>
 <button id="fav">★ Favorit</button><button id="kartu">Flashcard</button><button id="tebak">Tebak Gambar</button>
 </div>
-<div id="riwayat" class="bar"></div>
+
 <p id="info" role="status">Memuat kamus…</p>
 <div id="list" class="grid"></div>
 <p style="text-align:center"><button id="lagi" hidden>Muat lagi</button></p>
@@ -84,7 +84,6 @@ function tampil() {
   const berjudul = !$('q').value.trim() && !$('az').value;
   $('list').innerHTML = h.slice(0, batas).map((w, i) => (berjudul && (!i || bagian(h[i - 1]) !== bagian(w)) ? `<h2 class="sub">${esc(bagian(w))}</h2>` : '') + `<button class="card" data-id="${esc(w.ID)}">${gambar(w)}<div class="t">${favorit.includes(w.ID) ? '★ ' : ''}${esc(depan(w))}<br><small>${esc(balik(w))}</small></div></button>`).join('');
   $('lagi').hidden = h.length <= batas;
-  $('riwayat').innerHTML = riwayat.map(id => data.find(w => w.ID === id)).filter(Boolean).map(w => `<button data-id="${esc(w.ID)}">↺ ${esc(w.English)}</button>`).join('');
 }
 function buka(html) { $('dlg').innerHTML = html + '<p><button data-tutup>Tutup</button></p>'; if (!$('dlg').open) $('dlg').showModal(); }
 function detail(w) {
