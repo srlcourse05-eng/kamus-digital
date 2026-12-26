@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MY ENGLISH WORLD</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:"Nunito",system-ui,sans-serif;background:#f4f8ff;color:#172554}
+header{background:linear-gradient(120deg,#2563eb,#7c3aed);color:#fff;text-align:center;padding:28px 16px}header h1{margin:0}header p{margin:6px 0 0}
+main{max-width:1000px;margin:auto;padding:16px}
+input,select,button{font:inherit;padding:10px 14px;border:2px solid #c7d2fe;border-radius:12px;background:#fff;color:#172554}
+button{cursor:pointer;font-weight:700}button:hover{border-color:#2563eb}:focus-visible{outline:3px solid #f59e0b}.on{background:#2563eb;color:#fff}
+.bar{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}#q{flex:1 1 100%;font-size:1.1rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.card{padding:0;overflow:hidden;text-align:center;box-shadow:0 4px 14px #1e3a8a1a}.card div.t{padding:10px}
+.pic{width:100%;aspect-ratio:4/3;object-fit:contain;background:#eef2ff;display:flex;align-items:center;justify-content:center;font-size:.8rem;color:#64748b;font-weight:400;border-radius:8px}
+dialog{border:0;border-radius:20px;width:min(440px,92vw);padding:20px}dialog::backdrop{background:#0f172acc}
+table{width:100%;border-collapse:collapse}td{border:1px solid #c7d2fe;padding:6px}
+</style></head><body>
+<header><h1>MY ENGLISH WORLD</h1><p>Digital Dictionary &amp; Interactive Learning Platform</p><p><i>Learn English Every Day, Grow with Confidence.</i></p><p><a href="grammar.html" style="color:#fff;font-weight:700">📘 Belajar Grammar →</a> &nbsp; <a href="kuis.html" style="color:#fff;font-weight:700">📝 Latihan, Reading & Listening →</a> &nbsp; <a href="tulis.html" style="color:#fff;font-weight:700">✏️ Writing & Speaking →</a> &nbsp; <a href="akun.html" style="color:#fff;font-weight:700">👤 Akun & Nilai</a></p></header>
+<main>
+<div class="bar">
+<input id="q" type="search" placeholder="Cari kata…" aria-label="Cari kata">
+<button id="arah">Inggris → Indonesia</button>
+<select id="kat" aria-label="Kategori"></select><select id="kls" aria-label="Kelas"></select>
+<select id="jns" aria-label="Jenis kata"></select><select id="az" aria-label="Huruf awal"></select>
+<button id="fav">★ Favorit</button><button id="kartu">Flashcard</button><button id="tebak">Tebak Gambar</button>
+</div>
+<div id="riwayat" class="bar"></div>
+<p id="info" role="status">Memuat kamus…</p>
+<div id="list" class="grid"></div>
+<p style="text-align:center"><button id="lagi" hidden>Muat lagi</button></p>
+</main>
+<dialog id="dlg"></dialog>
+<script src="config.js"></script>
+<script>
+const $ = id => document.getElementById(id);
+const esc = s => String(s || '').replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
+const baca = k => { try { return JSON.parse(localStorage.getItem(k)) || []; } catch { return []; } };
+const simpan = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} };
+let data = [], favorit = baca('fav'), riwayat = baca('riw'), batas = 24, soalFav = false, enId = true;
+const depan = w => enId ? w.English : w.Indonesia;
+const balik = w => enId ? w.Indonesia : w.English;
+function urlGambar(u) {
+  const m = String(u).match(/drive\.google\.com\/(?:file\/d\/|open\?id=|uc\?.*id=)([\w-]+)/);
+  if (m) return 'https://drive.google.com/thumbnail?id=' + m[1] + '&sz=w600';
+  return /^https:\/\//.test(u) ? u : '';
+}
+const kosong = '<div class="pic">Gambar perlu dilengkapi</div>';
+const gambar = w => urlGambar(w.GambarURL) ? `<img class="pic" loading="lazy" src="${esc(urlGambar(w.GambarURL))}" alt="${esc(w.AltText || w.English)}" onerror="this.outerHTML=kosong">` : kosong;
+function ucap(teks, audio) {
+  if (/^https:\/\//.test(audio || '')) return new Audio(audio).play().catch(() => ucap(teks));
+  if (!window.speechSynthesis) return alert('Browser ini belum mendukung suara.');
+  speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(teks); u.lang = 'en-US'; u.rate = .85; speechSynthesis.speak(u);
+}
+function tersaring() {
+  const q = $('q').value.trim().toLowerCase();
+  return data.filter(w => (!q || depan(w).toLowerCase().includes(q))
+    && (!$('kat').value || w.Kategori === $('kat').value)
+    && (!$('kls').value || w.Kelas === $('kls').value)
+    && (!$('jns').value || w.JenisKata === $('jns').value)
+    && (!$('az').value || depan(w).toUpperCase().startsWith($('az').value))
+    && (!soalFav || favorit.includes(w.ID)))
+    .sort((a, b) => depan(a).localeCompare(depan(b)));
+}
+function tampil() {
+  const h = tersaring();
+  $('info').textContent = h.length ? h.length + ' kata ditemukan' : 'Kata tidak ditemukan. Coba kata atau filter lain.';
+  $('list').innerHTML = h.slice(0, batas).map(w => `<button class="card" data-id="${esc(w.ID)}">${gambar(w)}<div class="t">${favorit.includes(w.ID) ? '★ ' : ''}${esc(depan(w))}<br><small>${esc(balik(w))}</small></div></button>`).join('');
+  $('lagi').hidden = h.length <= batas;
+  $('riwayat').innerHTML = riwayat.map(id => data.find(w => w.ID === id)).filter(Boolean).map(w => `<button data-id="${esc(w.ID)}">↺ ${esc(w.English)}</button>`).join('');
+}
+function buka(html) { $('dlg').innerHTML = html + '<p><button data-tutup>Tutup</button></p>'; if (!$('dlg').open) $('dlg').showModal(); }
+function detail(w) {
+  riwayat = [w.ID, ...riwayat.filter(i => i !== w.ID)].slice(0, 5); simpan('riw', riwayat);
+  buka(`${gambar(w)}<h2>${esc(w.English)} <small>${esc(w.Fonetik)}</small></h2><p><b>${esc(w.Indonesia)}</b> · ${esc(w.JenisKata)} · Kelas ${esc(w.Kelas)}<br>${esc(w.Kategori)} ${esc(w.Subkategori)}</p>
+  ${w.V2 ? `<table><tr><td>V1</td><td>${esc(w.English)}</td></tr><tr><td>V2</td><td>${esc(w.V2)}</td></tr><tr><td>V3</td><td>${esc(w.V3)}</td></tr><tr><td>V-ing</td><td>${esc(w.Ving)}</td></tr></table><p>${esc(w.Beraturan)} verb</p>` : ''}
+  <p>${esc(w.Contoh)}<br><i>${esc(w.ArtiContoh)}</i></p><button data-ucap="${esc(w.ID)}">🔊 Kata</button> <button data-kalimat="${esc(w.ID)}">🔊 Kalimat</button> <button data-fav="${esc(w.ID)}">${favorit.includes(w.ID) ? '★ Hapus favorit' : '☆ Favorit'}</button>`);
+}
+const acak = a => a.map(x => [Math.random(), x]).sort((p, q) => p[0] - q[0]).map(p => p[1]);
+let dek = [], no = 0, skor = 0, mode = '';
+function mulai(m) {
+  mode = m; no = 0; skor = 0;
+  dek = acak(tersaring().filter(w => m === 'kartu' || urlGambar(w.GambarURL))).slice(0, 10);
+  if (m === 'tebak' && data.filter(w => urlGambar(w.GambarURL)).length < 4) return buka('<p>Tebak Gambar butuh minimal 4 kata bergambar. Guru bisa mengisi kolom GambarURL.</p>');
+  if (!dek.length) return buka('<p>Belum ada kata yang cocok dengan filter ini.</p>');
+  soal();
+}
+function soal() {
+  const w = dek[no];
+  if (!w) return buka(mode === 'tebak' ? `<h2>Selesai! ⭐ ${skor} dari ${dek.length} benar</h2>` : '<h2>Hebat, semua kartu selesai! ⭐</h2>');
+  if (mode === 'kartu') return buka(`<p>Kartu ${no + 1}/${dek.length}</p>${gambar(w)}<h2>${esc(depan(w))}</h2><p id="jawab" hidden><b>${esc(balik(w))}</b></p><button data-lihat>Lihat arti</button> <button data-ucap="${esc(w.ID)}">🔊</button> <button data-next>Berikutnya</button>`);
+  const salah = acak([...new Set(data.map(x => x.English).filter(e => e !== w.English))]).slice(0, 3);
+  buka(`<p>Soal ${no + 1}/${dek.length}</p>${gambar({ ...w, AltText: 'Gambar soal' })}<div class="bar">${acak([w.English, ...salah]).map(o => `<button data-opsi="${esc(o)}">${esc(o)}</button>`).join('')}</div><p id="jawab" role="status"></p><button data-next>Berikutnya</button>`);
+}
+document.addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  const d = b.dataset, cari = id => data.find(w => w.ID === id);
+  if (d.id) detail(cari(d.id));
+  else if ('tutup' in d) { $('dlg').close(); tampil(); }
+  else if (d.ucap) { const w = cari(d.ucap); ucap(w.English, w.AudioURL); }
+  else if (d.kalimat) ucap(cari(d.kalimat).Contoh);
+  else if (d.fav) { favorit = favorit.includes(d.fav) ? favorit.filter(i => i !== d.fav) : [...favorit, d.fav]; simpan('fav', favorit); detail(cari(d.fav)); tampil(); }
+  else if ('lihat' in d) $('jawab').hidden = false;
+  else if ('next' in d) { no++; soal(); }
+  else if (d.opsi) {
+    const benar = d.opsi === dek[no].English; if (benar) skor++;
+    $('jawab').textContent = benar ? '✅ Benar, hebat!' : '💪 Hampir! Jawabannya: ' + dek[no].English;
+    document.querySelectorAll('[data-opsi]').forEach(x => x.disabled = true);
+  }
+});
+$('arah').onclick = () => { enId = !enId; $('arah').textContent = enId ? 'Inggris → Indonesia' : 'Indonesia → Inggris'; batas = 24; tampil(); };
+$('fav').onclick = () => { soalFav = !soalFav; $('fav').classList.toggle('on', soalFav); tampil(); };
+$('kartu').onclick = () => mulai('kartu');
+$('tebak').onclick = () => mulai('tebak');
+$('lagi').onclick = () => { batas += 24; tampil(); };
+['q', 'kat', 'kls', 'jns', 'az'].forEach(i => $(i).oninput = () => { batas = 24; tampil(); });
+function isi(id, label, arr) { $(id).innerHTML = `<option value="">${label}</option>` + arr.map(v => `<option>${esc(v)}</option>`).join(''); }
+async function muat() {
+  $('info').textContent = 'Memuat kamus…';
+  try {
+    if (!API_URL.startsWith('https://')) throw new Error('API_URL di config.js belum diisi.');
+    const r = await (await fetch(API_URL)).json();
+    if (!r.ok) throw new Error(r.pesan);
+    data = r.data;
+    const unik = k => [...new Set(data.map(w => w[k]).filter(Boolean))].sort();
+    isi('kat', 'Semua kategori', unik('Kategori')); isi('kls', 'Semua kelas', unik('Kelas'));
+    isi('jns', 'Semua jenis kata', unik('JenisKata')); isi('az', 'A–Z', [...'ABCDEFGHIJKLMNOPQRSTUVWXYZ']);
+    tampil();
+  } catch (err) {
+    $('info').innerHTML = 'Kamus belum bisa dimuat. ' + esc(err.message) + ' <button onclick="muat()">Coba lagi</button>';
+  }
+}
+muat();
+</script></body></html>

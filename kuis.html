@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Latihan Soal – MY ENGLISH WORLD</title>
+<style>
+body{margin:0;font-family:system-ui,sans-serif;background:#f4f8ff;color:#172554}header{background:linear-gradient(120deg,#2563eb,#7c3aed);color:#fff;padding:20px;text-align:center}header a{color:#fff}
+main{max-width:720px;margin:auto;padding:16px}button,select,input[type=text]{font:inherit;padding:10px 14px;border:2px solid #c7d2fe;border-radius:12px;background:#fff;color:#172554;margin:4px 4px 4px 0}button{cursor:pointer;font-weight:700}
+fieldset{background:#fff;border:0;border-radius:16px;padding:16px;margin:12px 0;box-shadow:0 4px 14px #1e3a8a1a}label{display:block;padding:6px 0}
+</style></head><body>
+<header><h1>Latihan Soal</h1><a href="index.html">← Kembali ke Kamus</a> · <a href="akun.html">Masuk akun</a></header>
+<main><select id="kls" aria-label="Kelas"><option value="4">Kelas 4</option><option value="5">Kelas 5</option><option value="1">Kelas 1</option><option value="2">Kelas 2</option><option value="3">Kelas 3</option><option value="6">Kelas 6</option></select>
+<select id="materi" aria-label="Jenis latihan"><option value="">Latihan acak</option></select>
+<button id="mulai">Mulai latihan</button><p id="info" role="status"></p><div id="bacaan"></div><div id="isi"></div><button id="kirim" hidden>Kumpulkan jawaban</button></main>
+<script src="config.js"></script>
+<script>
+const $ = id => document.getElementById(id);
+const esc = s => String(s || '').replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
+let sesi = '', soal = [];
+const ambilToken = () => { try { return sessionStorage.getItem('token') || ''; } catch { return ''; } };
+async function panggil(url, opsi) {
+  const r = await (await fetch(url, opsi)).json();
+  if (!r.ok) throw new Error(r.pesan);
+  return r;
+}
+let materi = [];
+const pilihan = () => materi.find(m => m.ID === $('materi').value);
+function tampilMateri() {
+  const m = pilihan();
+  speechSynthesis?.cancel();
+  $('isi').innerHTML = ''; $('kirim').hidden = true; $('info').textContent = ''; $('kls').hidden = !!m;
+  if (!m) { $('bacaan').innerHTML = ''; return; }
+  const gambar = /^https:\/\//.test(m.GambarURL) ? `<img src="${esc(m.GambarURL)}" alt="Ilustrasi ${esc(m.Judul)}" style="max-width:100%" onerror="this.remove()">` : '<p><small>Ilustrasi perlu dilengkapi</small></p>';
+  $('bacaan').innerHTML = `<h2>${esc(m.Judul)}</h2>${gambar}` + (m.Jenis === 'listening' ? '<button id="putar">🔊 Putar</button> <button id="stop">⏹ Berhenti</button><p id="naskah" hidden></p>' : '<p id="naskah"></p>');
+  $('naskah').textContent = m.Teks;
+  if (m.Jenis !== 'listening') return;
+  const audio = /^https:\/\//.test(m.AudioURL) ? new Audio(m.AudioURL) : null;
+  $('putar').onclick = () => {
+    if (audio) { audio.currentTime = 0; audio.play().catch(() => { $('info').textContent = 'Audio gagal diputar.'; }); return; }
+    if (!window.speechSynthesis) { $('info').textContent = 'Browser ini belum mendukung suara.'; return; }
+    speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(m.Teks); u.lang = 'en-US'; u.rate = .8; speechSynthesis.speak(u);
+  };
+  $('stop').onclick = () => { audio?.pause(); window.speechSynthesis?.cancel(); };
+}
+$('materi').onchange = tampilMateri;
+(async () => {
+  try {
+    materi = (await panggil(API_URL + '?menu=materi')).data;
+    $('materi').innerHTML += materi.map(m => `<option value="${esc(m.ID)}">${m.Jenis === 'listening' ? '🎧 Listening' : '📖 Reading'} · Kelas ${esc(m.Kelas)} · ${esc(m.Judul)}</option>`).join('');
+  } catch { $('info').textContent = 'Daftar bacaan belum bisa dimuat.'; }
+})();
+$('mulai').onclick = async () => {
+  $('mulai').disabled = true; $('kirim').hidden = true; $('isi').innerHTML = ''; $('info').textContent = 'Menyiapkan soal…';
+  try {
+    const r = await panggil(API_URL + '?menu=kuis&kelas=' + $('kls').value + '&materi=' + encodeURIComponent($('materi').value) + '&t=' + Date.now());
+    sesi = r.sesi; soal = r.soal;
+    $('isi').innerHTML = soal.map((s, i) => `<fieldset><legend>${i + 1}. ${esc(s.q)}</legend>${s.opsi.length ? s.opsi.map(o => `<label><input type="radio" name="s${i}" value="${esc(o)}"> ${esc(o)}</label>`).join('') : `<input type="text" name="s${i}" aria-label="Jawaban nomor ${i + 1}" autocomplete="off">`}<p id="h${i}"></p></fieldset>`).join('');
+    $('info').textContent = soal.length + ' soal'; $('kirim').hidden = false; $('kirim').disabled = false;
+  } catch (e) { $('info').textContent = e.message; }
+  $('mulai').disabled = false;
+};
+$('kirim').onclick = async () => {
+  const jawaban = {};
+  soal.forEach((s, i) => { const el = document.querySelector(s.opsi.length ? `[name=s${i}]:checked` : `[name=s${i}]`); jawaban[s.id] = el ? el.value : ''; });
+  if (Object.values(jawaban).some(v => !v.trim())) { $('info').textContent = 'Masih ada soal yang belum dijawab.'; return; }
+  $('kirim').disabled = true; $('info').textContent = 'Menilai…';
+  try {
+    const r = await panggil(API_URL, { method: 'POST', body: JSON.stringify({ sesi, jawaban, token: ambilToken() }) });
+    r.hasil.forEach(h => { const i = soal.findIndex(s => s.id === h.id); $('h' + i).textContent = (h.benar ? '✅ Benar! ' : '💪 Jawaban: ' + h.kunci + '. ') + h.bahas; });
+    const n = r.hasil.filter(h => h.benar).length;
+    $('info').textContent = `⭐ Nilai ${Math.round(n / r.hasil.length * 100)} (${n} dari ${r.hasil.length} benar) · ${r.tersimpan ? 'Nilai tersimpan' : 'Belum masuk akun, nilai tidak disimpan'}`;
+    $('kirim').hidden = true; if ($('naskah')) $('naskah').hidden = false; scrollTo(0, 0);
+  } catch (e) { $('info').textContent = e.message; $('kirim').disabled = false; }
+};
+</script></body></html>

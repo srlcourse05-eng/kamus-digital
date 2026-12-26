@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Akun & Nilai – MY ENGLISH WORLD</title>
+<style>
+body{margin:0;font-family:system-ui,sans-serif;background:#f4f8ff;color:#172554}header{background:linear-gradient(120deg,#2563eb,#7c3aed);color:#fff;padding:20px;text-align:center}header a{color:#fff}
+main{max-width:720px;margin:auto;padding:16px}input,button,select{font:inherit;padding:10px 14px;border:2px solid #c7d2fe;border-radius:12px;background:#fff;color:#172554;margin:4px 0}button{cursor:pointer;font-weight:700}
+.kotak{overflow-x:auto}table{width:100%;border-collapse:collapse;background:#fff}td,th{border:1px solid #c7d2fe;padding:6px;text-align:left}
+.grafik{display:flex;gap:6px;align-items:flex-end;height:130px}.grafik div{flex:1;max-width:48px;text-align:center}.grafik span{display:block;background:#2563eb;border-radius:6px 6px 0 0}
+</style></head><body>
+<header><h1>Akun & Nilai</h1><a href="index.html">← Kamus</a> · <a href="kuis.html">Latihan Soal</a></header>
+<main>
+<form id="siswa"><h3>Siswa</h3><input id="nama" placeholder="Nama panggilan" maxlength="30" required> <select id="kelas" required><option value="">Pilih kelas</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select> <button>Masuk</button></form>
+<form id="masuk"><h3>Guru</h3><input id="u" placeholder="Username" autocomplete="username" required> <input id="p" type="password" placeholder="Password" autocomplete="current-password" required> <button>Masuk</button></form>
+<section id="area" hidden><h2 id="halo"></h2><button id="keluar">Keluar</button> <a id="kelola" href="admin.html" hidden>⚙️ Kelola konten</a><div id="saring" hidden><input id="fNama" type="search" placeholder="Cari nama siswa" aria-label="Cari nama"> <input id="fKelas" type="number" min="1" max="6" placeholder="Kelas" aria-label="Kelas"> <label>Dari <input id="fDari" type="date"></label> <label>Sampai <input id="fSampai" type="date"></label> <button id="ekspor" type="button">Unduh CSV</button></div>
+<div id="ringkas"></div><div class="kotak" id="tabel"></div>
+<form id="ganti"><h3>Ganti password</h3><input id="lama" type="password" placeholder="Password lama" required> <input id="baru" type="password" placeholder="Password baru" required> <button>Simpan</button></form></section>
+<p id="info" role="status"></p>
+</main>
+<script src="config.js"></script>
+<script>
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
+let semua = [], guru = false, token = ''; try { token = sessionStorage.getItem('token') || ''; } catch {}
+const setToken = t => { token = t; try { sessionStorage.setItem('token', t); } catch {} };
+async function panggil(data) {
+  $('info').textContent = 'Memproses…';
+  const r = await (await fetch(API_URL, { method: 'POST', body: JSON.stringify({ ...data, token }) })).json();
+  if (r.habis) { setToken(''); tampil(false); }
+  if (!r.ok) throw new Error(r.pesan);
+  $('info').textContent = '';
+  return r;
+}
+const tampil = masuk => { $('area').hidden = !masuk; $('masuk').hidden = masuk; $('siswa').hidden = masuk; };
+const jalankan = async f => { try { await f(); } catch (e) { $('info').textContent = e.message; } };
+async function muat() {
+  const r = await panggil({ aksi: 'nilai' });
+  tampil(true);
+  $('ganti').hidden = $('kelola').hidden = r.role !== 'guru';
+  $('halo').textContent = 'Halo, ' + r.nama + (r.role === 'guru' ? ' (laporan semua siswa)' : '');
+  semua = r.nilai; guru = r.role === 'guru'; $('saring').hidden = !guru;
+  laporan();
+}
+const iso = w => w.slice(0, 10).split('-').reverse().join('-');
+const rata = a => Math.round(a.reduce((t, n) => t + Number(n.nilai), 0) / a.length);
+function tersaring() {
+  if (!guru) return semua;
+  const q = $('fNama').value.trim().toLowerCase(), k = $('fKelas').value, d = $('fDari').value, t = $('fSampai').value;
+  return semua.filter(n => n.nama.toLowerCase().includes(q) && (!k || n.kelas === k) && (!d || iso(n.waktu) >= d) && (!t || iso(n.waktu) <= t));
+}
+function laporan() {
+  const data = tersaring();
+  if (!data.length) { $('ringkas').innerHTML = ''; $('tabel').innerHTML = '<p>Belum ada nilai untuk ditampilkan.</p>'; return; }
+  const batang = data.slice(0, 10).reverse();
+  let html = `<p><b>${data.length}</b> latihan · rata-rata <b>${rata(data)}</b></p><h3>10 nilai terakhir</h3><div class="grafik" role="img" aria-label="Nilai terakhir: ${batang.map(n => esc(n.nilai)).join(', ')}">${batang.map(n => `<div title="${esc(n.nama)} ${esc(n.waktu)}"><small>${esc(n.nilai)}</small><span style="height:${Number(n.nilai) || 0}px"></span></div>`).join('')}</div>`;
+  if (guru) {
+    const per = {};
+    data.forEach(n => (per[n.nama.toLowerCase() + '|' + n.kelas] ||= []).push(n));
+    const perlu = Object.values(per).filter(a => rata(a) < 70);
+    html += '<h3>Perlu dukungan (rata-rata di bawah 70)</h3>' + (perlu.length ? '<ul>' + perlu.map(a => `<li>${esc(a[0].nama)} (kelas ${esc(a[0].kelas)}): ${rata(a)} dari ${a.length} latihan</li>`).join('') + '</ul>' : '<p>Tidak ada.</p>');
+  }
+  $('ringkas').innerHTML = html;
+  $('tabel').innerHTML = '<table><tr><th>Waktu</th><th>Nama</th><th>Kelas</th><th>Soal kelas</th><th>Benar</th><th>Nilai</th></tr>' + data.map(n => `<tr><td>${esc(n.waktu)}</td><td>${esc(n.nama)}</td><td>${esc(n.kelas)}</td><td>${esc(n.soal)}</td><td>${esc(n.benar)}/${esc(n.total)}</td><td>${esc(n.nilai)}</td></tr>`).join('') + '</table>';
+}
+function ekspor() {
+  const sel = v => { let t = String(v ?? ''); if (/^[=+\-@\t\r]/.test(t)) t = "'" + t; return '"' + t.replace(/"/g, '""') + '"'; };
+  const baris = [['Waktu', 'Nama', 'Kelas', 'Soal kelas', 'Benar', 'Total', 'Nilai'], ...tersaring().map(n => [n.waktu, n.nama, n.kelas, n.soal, n.benar, n.total, n.nilai])];
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob(['\ufeff' + baris.map(b => b.map(sel).join(',')).join('\n')], { type: 'text/csv' }));
+  a.download = 'laporan-nilai.csv'; a.click(); URL.revokeObjectURL(a.href);
+}
+['fNama', 'fKelas', 'fDari', 'fSampai'].forEach(i => $(i).oninput = laporan);
+$('ekspor').onclick = ekspor;
+$('masuk').onsubmit = e => { e.preventDefault(); jalankan(async () => { const r = await panggil({ aksi: 'masuk', username: $('u').value, sandi: $('p').value }); setToken(r.token); $('p').value = ''; await muat(); }); };
+$('siswa').onsubmit = e => { e.preventDefault(); jalankan(async () => { const r = await panggil({ aksi: 'siswa', nama: $('nama').value, kelas: $('kelas').value }); setToken(r.token); await muat(); }); };
+$('keluar').onclick = () => jalankan(async () => { await panggil({ aksi: 'keluar' }); setToken(''); semua = []; $('tabel').innerHTML = $('ringkas').innerHTML = ''; tampil(false); });
+$('ganti').onsubmit = e => { e.preventDefault(); jalankan(async () => { await panggil({ aksi: 'ganti', lama: $('lama').value, baru: $('baru').value }); setToken(''); e.target.reset(); tampil(false); $('info').textContent = 'Password diganti. Silakan masuk lagi.'; }); };
+if (token) jalankan(muat);
+</script></body></html>

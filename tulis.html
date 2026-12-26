@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Writing & Speaking – MY ENGLISH WORLD</title>
+<style>
+body{margin:0;font-family:system-ui,sans-serif;background:#f4f8ff;color:#172554}header{background:linear-gradient(120deg,#2563eb,#7c3aed);color:#fff;padding:20px;text-align:center}header a{color:#fff}
+main{max-width:720px;margin:auto;padding:16px}button,select,textarea{font:inherit;padding:10px 14px;border:2px solid #c7d2fe;border-radius:12px;background:#fff;color:#172554;margin:4px 4px 4px 0}button{cursor:pointer;font-weight:700}textarea{width:100%;box-sizing:border-box}
+section{background:#fff;border-radius:16px;padding:16px;margin:12px 0;box-shadow:0 4px 14px #1e3a8a1a}
+</style></head><body>
+<header><h1>Writing & Speaking</h1><a href="index.html">← Kamus</a> · <a href="akun.html">Masuk akun</a></header>
+<main>
+<section><h2>✏️ Susun Kata</h2><p id="arti">Memuat…</p><p id="susunan"></p><div id="kata"></div><p id="hasil" role="status"></p><button id="ulang">Ulangi</button> <button id="lain">Kalimat lain</button></section>
+<section><h2>🎤 Speaking</h2><p id="kalimat"></p><button id="dengar">🔊 Dengarkan</button> <button id="bicara">🎤 Ucapkan</button><p id="suara" role="status"></p></section>
+<section><h2>📝 Tulis Ceritamu</h2><select id="topik"><option>Introduce yourself</option><option>My family</option><option>My daily activities</option><option>My last holiday</option></select><textarea id="teks" rows="5" maxlength="1000" placeholder="Write in English…"></textarea><button id="kirim">Kirim ke guru</button><p id="status" role="status"></p></section>
+</main>
+<script src="config.js"></script>
+<script>
+const $ = id => document.getElementById(id);
+const acak = a => a.map(x => [Math.random(), x]).sort((p, q) => p[0] - q[0]).map(p => p[1]);
+const rapi = t => t.toLowerCase().replace(/[^a-z' ]/g, '').split(/\s+/).filter(Boolean);
+let data = [], w, pilih = [];
+function susun() {
+  pilih = []; $('susunan').textContent = ''; $('hasil').textContent = ''; $('kata').innerHTML = '';
+  const benar = w.Contoh.trim().split(/\s+/);
+  acak(benar).forEach(k => {
+    const b = document.createElement('button');
+    b.textContent = k;
+    b.onclick = () => {
+      b.disabled = true; pilih.push(k); $('susunan').textContent = pilih.join(' ');
+      if (pilih.length === benar.length) $('hasil').textContent = pilih.join(' ') === benar.join(' ') ? '✅ Hebat, susunanmu benar!' : '💪 Hampir! Tekan Ulangi.';
+    };
+    $('kata').append(b);
+  });
+}
+function baru() {
+  w = data[Math.floor(Math.random() * data.length)];
+  $('arti').textContent = w.ArtiContoh; $('kalimat').textContent = w.Contoh; $('suara').textContent = '';
+  susun();
+}
+$('ulang').onclick = () => w && susun();
+$('lain').onclick = () => data.length && baru();
+$('dengar').onclick = () => {
+  if (!w || !window.speechSynthesis) return;
+  speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(w.Contoh); u.lang = 'en-US'; u.rate = .8; speechSynthesis.speak(u);
+};
+const Rekam = window.SpeechRecognition || window.webkitSpeechRecognition;
+$('bicara').onclick = () => {
+  if (!w) return;
+  if (!Rekam) { $('suara').textContent = 'Browser ini belum bisa mengenali suara. Dengarkan, lalu tirukan bersama guru.'; return; }
+  const r = new Rekam(); r.lang = 'en-US';
+  $('suara').textContent = 'Mendengarkan…';
+  r.onresult = e => {
+    const ucapan = e.results[0][0].transcript, target = rapi(w.Contoh), didengar = rapi(ucapan);
+    const cocok = target.filter(k => didengar.includes(k)).length;
+    $('suara').textContent = `Terdengar: "${ucapan}". ${cocok === target.length ? '🌟 Bagus sekali!' : `${cocok} dari ${target.length} kata dikenali. Ayo coba lagi!`}`;
+  };
+  r.onerror = () => { $('suara').textContent = 'Suara belum terdengar. Periksa izin mikrofon lalu coba lagi.'; };
+  r.onend = () => { if ($('suara').textContent === 'Mendengarkan…') $('suara').textContent = 'Belum terdengar. Coba lagi.'; };
+  r.start();
+};
+$('kirim').onclick = async () => {
+  let token = ''; try { token = sessionStorage.getItem('token') || ''; } catch {}
+  if (!token) { $('status').textContent = 'Masuk dulu lewat "Masuk akun" di atas.'; return; }
+  $('kirim').disabled = true; $('status').textContent = 'Mengirim…';
+  try {
+    const r = await (await fetch(API_URL, { method: 'POST', body: JSON.stringify({ aksi: 'tulis', token, topik: $('topik').value, teks: $('teks').value }) })).json();
+    if (!r.ok) throw new Error(r.pesan);
+    $('teks').value = ''; $('status').textContent = '✅ Terkirim ke guru!';
+  } catch (e) { $('status').textContent = e.message; }
+  $('kirim').disabled = false;
+};
+(async () => {
+  try {
+    const r = await (await fetch(API_URL)).json();
+    data = r.data.filter(x => x.Contoh.trim().split(/\s+/).length >= 3);
+    if (!data.length) throw 0;
+    baru();
+  } catch { $('arti').textContent = 'Kalimat belum bisa dimuat.'; }
+})();
+</script></body></html>

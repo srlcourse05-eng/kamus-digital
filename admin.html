@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kelola Konten – MY ENGLISH WORLD</title>
+<style>
+body{margin:0;font-family:system-ui,sans-serif;background:#f4f8ff;color:#172554}header{background:linear-gradient(120deg,#2563eb,#7c3aed);color:#fff;padding:20px;text-align:center}header a{color:#fff}
+main{max-width:720px;margin:auto;padding:16px}button,select,input,textarea{font:inherit;padding:10px 14px;border:2px solid #c7d2fe;border-radius:12px;background:#fff;color:#172554;margin:4px 4px 4px 0}button{cursor:pointer;font-weight:700}
+label{display:block;font-weight:700}textarea{width:100%;box-sizing:border-box}#daftar button{display:block;width:100%;text-align:left;font-weight:400}
+</style></head><body>
+<header><h1>Kelola Konten</h1><a href="akun.html">← Akun & Nilai</a></header>
+<main>
+<select id="tabel" aria-label="Jenis konten"><option value="Vocabulary">Kosakata</option><option value="QuestionBank">Soal</option><option value="Materi">Reading & Listening</option><option value="GrammarTopics">Grammar</option></select>
+<input id="cari" type="search" placeholder="Cari…" aria-label="Cari"> <button id="tambah">+ Tambah</button>
+<p id="info" role="status"></p><form id="form" hidden></form><div id="daftar"></div>
+</main>
+<script src="config.js"></script>
+<script>
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
+let kolom = [], data = [], lama = '';
+async function panggil(isi) {
+  let token = ''; try { token = sessionStorage.getItem('token') || ''; } catch {}
+  const r = await (await fetch(API_URL, { method: 'POST', body: JSON.stringify({ aksi: 'admin', token, tabel: $('tabel').value, ...isi }) })).json();
+  if (!r.ok) throw new Error(r.habis ? 'Masuk sebagai guru dulu di halaman Akun.' : r.pesan);
+  return r;
+}
+const judul = o => o.English || o.Pertanyaan || o.Judul || o.ID;
+function daftar() {
+  const q = $('cari').value.toLowerCase();
+  $('daftar').innerHTML = data.filter(o => judul(o).toLowerCase().includes(q)).slice(0, 100).map(o => `<button data-id="${esc(o.ID)}">${esc(judul(o))} · Kelas ${esc(o.Kelas)} · ${esc(o.Status)}</button>`).join('');
+}
+async function muat() {
+  $('form').hidden = true; $('daftar').innerHTML = ''; data = []; kolom = []; $('info').textContent = 'Memuat…';
+  try { const r = await panggil({}); kolom = r.kolom; data = r.data; $('info').textContent = data.length + ' data (tampil maksimal 100, gunakan pencarian)'; daftar(); }
+  catch (e) { $('info').textContent = e.message; }
+}
+function edit(o) {
+  if (!kolom.length) return;
+  lama = o.ID || '';
+  $('form').innerHTML = kolom.filter(k => k !== 'ID').map(k => {
+    const v = o[k] ?? (k === 'Status' ? 'draft' : '');
+    const isian = k === 'Status' ? `<select name="Status">${['draft', 'published', 'archived'].map(s => `<option${s === v ? ' selected' : ''}>${s}</option>`).join('')}</select>` : `<textarea name="${esc(k)}" rows="${/Teks|Latihan/.test(k) ? 5 : 1}">\n${esc(v)}</textarea>`;
+    return `<label>${esc(k)}${isian}</label>`;
+  }).join('') + '<button>Simpan</button> <button type="button" id="batal">Batal</button>';
+  $('form').hidden = false; $('batal').onclick = () => $('form').hidden = true; $('form').scrollIntoView();
+}
+$('form').onsubmit = async e => {
+  e.preventDefault();
+  const tombol = e.submitter; tombol.disabled = true; $('info').textContent = 'Menyimpan…';
+  try { await panggil({ lama, baris: Object.fromEntries(new FormData($('form'))) }); await muat(); $('info').textContent = '✅ Tersimpan.'; }
+  catch (err) { $('info').textContent = err.message; tombol.disabled = false; }
+};
+$('daftar').onclick = e => { const b = e.target.closest('button'); if (b) edit(data.find(o => o.ID === b.dataset.id)); };
+$('tambah').onclick = () => edit({});
+$('cari').oninput = daftar; $('tabel').onchange = muat;
+muat();
+</script></body></html>
