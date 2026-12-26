@@ -13,6 +13,7 @@ button{cursor:pointer;font-weight:700}button:hover{border-color:#2563eb}:focus-v
 .pic{width:100%;aspect-ratio:4/3;object-fit:contain;background:#eef2ff;display:flex;align-items:center;justify-content:center;font-size:.8rem;color:#64748b;font-weight:400;border-radius:8px}
 dialog{border:0;border-radius:20px;width:min(440px,92vw);padding:20px}dialog::backdrop{background:#0f172acc}
 table{width:100%;border-collapse:collapse}td{border:1px solid #c7d2fe;padding:6px}
+.pic{background:radial-gradient(circle at 35% 25%,#fff,#dbeafe 75%,#bfdbfe);box-shadow:inset 0 -6px 12px #1e3a8a1f}img.pic3d{padding:8px;filter:drop-shadow(0 6px 4px #1e3a8a40)}.sub{grid-column:1/-1;margin:14px 0 0;padding:8px 14px;border-radius:12px;background:#2563eb;color:#fff;font-size:1.05rem}
 </style><link rel="stylesheet" href="tema.css"></head><body>
 <header><h1>MY ENGLISH WORLD</h1><p>Digital Dictionary &amp; Interactive Learning Platform</p><p><i>Learn English Every Day, Grow with Confidence.</i></p></header>
 <main>
@@ -31,6 +32,7 @@ table{width:100%;border-collapse:collapse}td{border:1px solid #c7d2fe;padding:6p
 <dialog id="dlg"></dialog>
 <script src="config.js"></script>
 <script src="words.js"></script>
+<script src="gambar3d.js"></script>
 <script>
 const $ = id => document.getElementById(id);
 const esc = s => String(s || '').replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
@@ -45,26 +47,27 @@ function urlGambar(u) {
   return /^https:\/\//.test(u) ? u : '';
 }
 const ALIAS = { 'plane': 'airplane', 't-shirt': 'tshirt', 'refrigerator': 'fridge', 'television': 'tv', 'eye': 'eyes', 'ear': 'ears', 'juice': 'juice', 'egg': 'egg', 'ice cream': 'icecream', 'classroom': 'classroom' };
-const sumberGambar = w => {
-  if (urlGambar(w.GambarURL)) return urlGambar(w.GambarURL);
-  const k = String(w.English).toLowerCase();
-  if (k === 'cold' && w.JenisKata === 'adjective') return '';
-  const n = [ALIAS[k], k.replace(/ /g, '-'), k.replace(/ /g, '')].find(x => x && PUNYA.includes(x));
-  return n ? 'img/' + n + '.svg' : '';
-};
+const sumberGambar = w => urlGambar(w.GambarURL) || src3d(w);
 const WARNA = { red: '#dc2626', blue: '#2563eb', yellow: '#facc15', green: '#16a34a', black: '#111827', white: '#ffffff', brown: '#92400e', purple: '#7c3aed', pink: '#f472b6', gray: '#9ca3af' };
 const KELOMPOK = [['Diri Sendiri & Keseharian', ['Body & Health', 'Family & People', 'Clothing', 'Daily Routines']], ['Rumah & Makanan', ['Home', 'Food & Drink']], ['Sekolah, Pekerjaan & Kota', ['School', 'Jobs', 'Places', 'Transportation']], ['Alam, Waktu & Konsep Dasar', ['Animals & Plants', 'Nature & Weather', 'Numbers, Time & Shapes', 'Basic Words']], ['Hobi & Olahraga', ['Sports', 'Hobbies']]];
 const LAMA = { 'Food and Drinks': 'Food & Drink', 'Fruits and Vegetables': 'Food & Drink', 'Family Members': 'Family & People', 'Animals': 'Animals & Plants', 'School Objects': 'School', 'House and Furniture': 'Home', 'Colors': 'Numbers, Time & Shapes', 'Numbers': 'Numbers, Time & Shapes', 'Jobs and Professions': 'Jobs', 'Nature': 'Nature & Weather', 'Weather': 'Nature & Weather', 'Sports and Hobbies': 'Sports', 'Technology': 'Hobbies', 'Expressions and Greetings': 'Basic Words', 'Verbs': 'Basic Words' };
 const kosong = '';
-const visual = w => WARNA[w.English] ? `<div class="pic" style="background:${WARNA[w.English]};border:2px solid #c7d2fe"></div>` : w.JenisKata === 'number' ? `<div class="pic" style="font-size:2.5rem;font-weight:800;color:#1e3a8a">${ANGKA[w.English] ?? ''}</div>` : '';
-const ANGKA = Object.fromEntries(KATA.filter(k => k[3] === 'number').map((k, i) => [k[0], i <= 20 ? i : i < 28 ? (i - 18) * 10 : i === 28 ? 100 : 1000]));
-const gambar = w => visual(w) || (sumberGambar(w) ? `<img class="pic" src="${esc(sumberGambar(w))}" alt="${esc(w.AltText || w.English)}" onerror="this.outerHTML=kosong">` : kosong);
+const gambar = w => sumberGambar(w) ? `<img class="pic pic3d" loading="lazy" src="${esc(sumberGambar(w))}" alt="${esc(w.AltText || 'Gambar ' + w.English)}" data-kata="${esc(w.English)}" onerror="gagal(this)">` : '';
 function ucap(teks, audio) {
   if (/^https:\/\//.test(audio || '')) return new Audio(audio).play().catch(() => ucap(teks));
   if (!window.speechSynthesis) return alert('Browser ini belum mendukung suara.');
   speechSynthesis.cancel();
   const u = new SpeechSynthesisUtterance(teks); u.lang = 'en-US'; u.rate = .85; speechSynthesis.speak(u);
 }
+const SUB = ['Angka', 'Hari', 'Bulan', 'Waktu', 'Bentuk', 'Warna', 'Ukuran'];
+const JENIS = { noun: 'Kata benda', verb: 'Kata kerja', adjective: 'Kata sifat', pronoun: 'Kata ganti', preposition: 'Kata depan', adverb: 'Kata keterangan', conjunction: 'Kata hubung', expression: 'Ungkapan', number: 'Angka' };
+const bagian = w => {
+  if (w.Kategori !== 'Numbers, Time & Shapes') return w.Kategori + ' · ' + (JENIS[w.JenisKata] || w.JenisKata);
+  const e = w.English, k = e.toLowerCase();
+  return w.JenisKata === 'number' ? 'Angka' : HARI.includes(e) ? 'Hari' : BULAN.includes(e) ? 'Bulan' : WRN[k] ? 'Warna' : BENTUK[k] ? 'Bentuk' : w.JenisKata === 'adjective' ? 'Ukuran' : 'Waktu';
+};
+const KATEGORI_URUT = KELOMPOK.flatMap(g => g[1]);
+const urutan = w => KATEGORI_URUT.indexOf(w.Kategori) * 100000 + (w.Kategori === 'Numbers, Time & Shapes' ? SUB.indexOf(bagian(w)) * 10000 : Object.keys(JENIS).indexOf(w.JenisKata) * 10000) + data.indexOf(w);
 function tersaring() {
   const q = $('q').value.trim().toLowerCase();
   return data.filter(w => (!q || depan(w).toLowerCase().includes(q))
@@ -72,12 +75,13 @@ function tersaring() {
     && (!$('jns').value || w.JenisKata === $('jns').value)
     && (!$('az').value || depan(w).toUpperCase().startsWith($('az').value))
     && (!soalFav || favorit.includes(w.ID)))
-    .sort((a, b) => depan(a).localeCompare(depan(b)));
+    .sort((a, b) => q || $('az').value ? depan(a).localeCompare(depan(b)) : urutan(a) - urutan(b));
 }
 function tampil() {
   const h = tersaring();
   $('info').textContent = h.length ? h.length + ' kata ditemukan' : 'Kata tidak ditemukan. Coba kata atau filter lain.';
-  $('list').innerHTML = h.slice(0, batas).map(w => `<button class="card" data-id="${esc(w.ID)}">${gambar(w)}<div class="t">${favorit.includes(w.ID) ? '★ ' : ''}${esc(depan(w))}<br><small>${esc(balik(w))}</small></div></button>`).join('');
+  const berjudul = !$('q').value.trim() && !$('az').value;
+  $('list').innerHTML = h.slice(0, batas).map((w, i) => (berjudul && (!i || bagian(h[i - 1]) !== bagian(w)) ? `<h2 class="sub">${esc(bagian(w))}</h2>` : '') + `<button class="card" data-id="${esc(w.ID)}">${gambar(w)}<div class="t">${favorit.includes(w.ID) ? '★ ' : ''}${esc(depan(w))}<br><small>${esc(balik(w))}</small></div></button>`).join('');
   $('lagi').hidden = h.length <= batas;
   $('riwayat').innerHTML = riwayat.map(id => data.find(w => w.ID === id)).filter(Boolean).map(w => `<button data-id="${esc(w.ID)}">↺ ${esc(w.English)}</button>`).join('');
 }
