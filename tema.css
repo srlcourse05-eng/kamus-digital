@@ -6,3 +6,4 @@ header{border-radius:0 0 28px 28px}
 .ubin{display:block;background:#fff;border:3px solid #dbeafe;border-radius:22px;padding:12px;text-align:center;text-decoration:none;color:#172554;font:700 1rem inherit;cursor:pointer;box-shadow:0 6px 16px #1e3a8a1a}
 .ubin:hover,.ubin:focus-visible{transform:translateY(-3px);border-color:#2563eb}.ubin img,.gbr{width:100%;height:110px;object-fit:contain}
 .gbr{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;align-content:center;gap:5px;font-size:3rem}.titik{width:20px;height:20px;border-radius:50%;background:#2563eb}
+.pilih-kelas{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;padding:12px}.pilih-kelas a{padding:8px 16px;border:2px solid #2563eb;border-radius:20px;background:#fff;color:#1e3a8a;font-weight:700;text-decoration:none}.pilih-kelas a.aktif{background:#2563eb;color:#fff}
