@@ -1,0 +1,66 @@
+<!DOCTYPE html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Kelas 6 – MY ENGLISH WORLD</title><link rel="stylesheet" href="tema.css">
+<style>.tab{margin:4px;padding:10px 18px;border-radius:20px;border:2px solid #2563eb;background:#fff;font:700 1rem inherit;cursor:pointer}.tab.on{background:#2563eb;color:#fff}.apel{width:22px;height:22px}div.gbr{height:auto;min-height:110px}input{font:inherit;padding:10px;border-radius:12px;border:2px solid #c7d2fe}</style></head><body>
+<main class="wadah"><h1>Kelas 6</h1><div id="semester"></div><div class="petak" id="unit"></div><div id="isi"></div></main>
+<script>
+// [semester, judul, gambar sampul, penjelasan, "Inggris|arti|gambar|contoh;..."]
+const U = [[1, "Unit 1: I Studied Last Night", "study", "Simple Past: kata kerja + -ed, negatif didn't", "studied|belajar (lampau)|study|I studied last night.;played|bermain (lampau)|playing|I played ball yesterday.;watched|menonton (lampau)|watching|He watched TV last night.;cooked|memasak (lampau)|cooking|She cooked chicken yesterday.", "I ___ last night.|studied|study;My sister didn't ___.|study|studied;He ___ TV yesterday.|watched|watches;We ___ play.|didn't|don't"], [1, "Unit 2: We Went to a Museum", "museum", "Kata kerja tidak beraturan (Verb 2)", "went|pergi (lampau)|museum|We went to a museum last week.;ate|makan (lampau)|eat|I ate rice.;drank|minum (lampau)|drink|She drank juice.;slept|tidur (lampau)|sleeping|He slept early.;wrote|menulis (lampau)|write|I wrote a letter.;bought|membeli (lampau)|bag|She bought a bag.", "We ___ to a museum last week.|went|go;I ___ rice yesterday.|ate|eat;She ___ a new bag.|bought|buyed;He didn't ___ early.|sleep|slept"], [1, "Unit 3: I Was in Bali", "bali", "was untuk I, he, she, it. were untuk you, we, they", "I was in Bali.|Saya berada di Bali.|bali|I was in Bali last week.;He was at the museum.|Dia berada di museum.|museum|He was at the museum yesterday.;They were in the library.|Mereka di perpustakaan.|libraryroom|They were in the library.;We were in the canteen.|Kami di kantin.|canteen|We were in the canteen.", "I ___ in Bali.|was|were;They ___ at school.|were|was;She ___ at home.|was|were;___ you there?|Were|Was"], [1, "Unit 4: How Did Cici Feel?", "happy", "Perasaan dengan was dan were", "happy|senang|happy|Cici was happy.;sad|sedih|sad|She was sad.;angry|marah|angry|He was angry.;tired|lelah|tired|I was tired.;hungry|lapar|hungry|They were hungry.;worried|khawatir|worried|We were worried.", "Cici ___ happy yesterday.|was|were;They ___ tired.|were|was;How did she ___?|feel|felt"], [1, "Unit 5: What Did You Do?", "what", "Pertanyaan 5W+1H dengan did", "What|apa|what|What did you do yesterday?;Where|di mana, ke mana|where|Where did you go?;When|kapan|when|When did you arrive?;Who|siapa|who|Who did you meet?;How|bagaimana|how|How did you go there?", "___ did you do? I played ball.|What|Where;___ did you go? To Bali.|Where|Who;___ did you go? Last week.|When|What;What did you ___?|do|did"], [1, "Unit 6: My Friend's Experience", "bali", "Recount Text: cerita pengalaman lampau", "yesterday|kemarin|yesterday|I was at home yesterday.;last week|minggu lalu|lastweek|We went to Bali last week.", "Where did Rani go?|To Bali|To Bromo;How did she go there?|By plane|By train;What did she buy?|A hat|A bag;How did she feel?|Happy|Sad", 0, "My Holiday. Last week, Rani went to Bali with her family. They went there by plane. First, they visited a beach. Then, Rani bought a hat. She was tired but very happy."], [2, "Unit 7: I Will Go to Bromo", "bromo", "Simple Future: will + Verb 1", "I will go to Bromo.|Saya akan pergi ke Bromo.|bromo|I will go to Bromo tomorrow.;tomorrow|besok|tomorrow|I will study tomorrow.;next week|minggu depan|nextweek|We will swim next week.", "I will ___ to Bromo.|go|went;She ___ swim tomorrow.|will|did;We will ___ next week.|swim|swimming"], [2, "Unit 8: I Will Go to Dufan", "dufan", "Bertanya rencana: What, Where, When … will", "Where will you go?|Kamu akan ke mana?|dufan|I will go to Dufan.;What will you do?|Kamu akan apa?|what|I will ride the Ferris wheel.;When will you go?|Kapan kamu pergi?|when|I will go next week.", "___ will you go? To Dufan.|Where|When;___ will you go? Tomorrow.|When|Who;What will you ___?|do|did"], [2, "Unit 9: Junior High School Next Year", "jhs", "Rencana panjang dan will not (won't)", "I will study at junior high school.|Saya akan belajar di SMP.|jhs|I will study at junior high school next year.;I will not be late.|Saya tidak akan terlambat.|j7|I will not be late.;I won't sleep in class.|Saya tidak akan tidur di kelas.|classroom|I won't sleep in class.", "I ___ be late. (tidak akan)|won't|will;will not = ___|won't|don't;She will not ___.|cry|cries"], [2, "Unit 10: I Want to Be a Pilot", "pilot", "Profesi, tugas, dan tempat kerja", "pilot|pilot|pilot|A pilot flies a plane.;doctor|dokter|doctor|A doctor works in a hospital.;teacher|guru|teacher|A teacher teaches at school.;chef|koki|chef|A chef cooks in a restaurant.;architect|arsitek|architect|An architect designs houses.", "A pilot ___ a plane.|flies|cooks;A doctor works in a ___.|hospital|restaurant;A ___ teaches students.|teacher|chef;I want ___ be a pilot.|to|at"], [2, "Unit 11: My Dream", "architect", "Paragraf cita-cita: want to be, because, will", "I want to be a doctor.|Saya ingin menjadi dokter.|doctor|I want to be a doctor because I like helping people.;I want to be a teacher.|Saya ingin menjadi guru.|teacher|I want to be a teacher because I like children.", "I want to be a chef ___ I like cooking.|because|but;I ___ study hard.|will|did;I want to ___ a pilot.|be|am", 0, "My Dream. My name is Dito. I want to be a pilot because I like planes. I will study hard. I will go to junior high school next year. One day, I will fly to many countries."]];
+const $ = id => document.getElementById(id);
+const gambar = g => g[0] === '#' ? `<div class="gbr"><div style="width:90px;height:90px;border-radius:20px;background:${g}"></div></div>` : /^\d+x/.test(g) ? `<div class="gbr">${`<img class="apel" src="img/${g.split('x')[1]}.svg" alt="">`.repeat(parseInt(g))}</div>` : `<img class="gbr" src="img/${g}.svg" alt="ilustrasi">`;
+const acak = a => a.map(x => [Math.random(), x]).sort((p, q) => p[0] - q[0]).map(p => p[1]);
+const ucap = t => { if (!window.speechSynthesis) return; speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(t); u.lang = 'en-US'; u.rate = .75; speechSynthesis.speak(u); };
+let bintang = {}; try { bintang = JSON.parse(localStorage.getItem('bintang6')) || {}; } catch {}
+let sem = 1, aktif, kata, soal, no, skor;
+function daftar() {
+  $('semester').innerHTML = [1, 2].map(s => `<button class="tab${s === sem ? ' on' : ''}" data-sem="${s}">Semester ${s} (${s === 1 ? 'Ganjil' : 'Genap'})</button>`).join('');
+  $('unit').innerHTML = U.map((u, i) => u[0] !== sem ? '' : `<button class="ubin" data-unit="${i}">${gambar(u[2])}${u[1]}<br><small>${u[3]}</small><br>${'⭐'.repeat(bintang[i] || 0)}</button>`).join('');
+}
+function buka(i) {
+  aktif = i; const u = U[i];
+  kata = u[4].split(';').map(x => x.split('|'));
+  $('isi').innerHTML = `<h2>${u[1]}</h2><p>${u[3]}. Tekan gambar untuk mendengar.</p><div class="petak">${kata.map((k, j) => `<button class="ubin" data-kata="${j}">${gambar(k[2])}${k[0]}<br><small>${k[1]}</small>${k[3] !== k[0] ? `<br><i>${k[3]}</i>` : ''}</button>`).join('')}</div>`
+    + (u[1] === 'Self Introduction' ? '<h3>Sekarang giliranmu</h3><input id="nama" maxlength="20" placeholder="Namamu" aria-label="Namamu"> <button class="tab" data-kenal>🔊 Perkenalkan</button><p id="kalimat"></p>' : '')
+    + (u[7] ? `<h2>Baca cerita</h2><p class="ubin" style="text-align:left;cursor:auto">${u[7]}</p><button class="tab" data-cerita>🔊 Dengarkan</button> <a href="tulis.html">✏️ Tulis ceritamu sendiri</a>` : '') + '<h2>Latihan</h2><div id="latihan"><button class="tab" data-mulai>Mulai latihan</button></div>';
+  $('isi').scrollIntoView();
+}
+function tampil() {
+  const s = soal[no];
+  if (!s) {
+    const b = skor === soal.length ? 3 : skor >= soal.length / 2 ? 2 : 1;
+    bintang[aktif] = Math.max(b, bintang[aktif] || 0); try { localStorage.setItem('bintang6', JSON.stringify(bintang)); } catch {}
+    daftar(); $('latihan').innerHTML = `<h3>${'⭐'.repeat(b)} ${skor} dari ${soal.length} benar</h3><button class="tab" data-mulai>Main lagi</button>`; return;
+  }
+  if (typeof s === 'string') {
+    const [q, benar, salah] = s.split('|');
+    $('latihan').innerHTML = `<p>Soal ${no + 1}/${soal.length}: Pilih kata yang tepat.</p><h3>${q}</h3><div class="petak">${acak([benar, salah]).map(o => `<button class="ubin" data-isian="${o}">${o}</button>`).join('')}</div><p id="umpan" role="status"></p>`;
+    return;
+  }
+  const dengar = no % 2 === 1;
+  const opsi = acak([s, ...acak(kata.filter(k => k !== s)).slice(0, 2)]);
+  $('latihan').innerHTML = `<p>Soal ${no + 1}/${soal.length}: ${dengar ? 'Dengarkan, lalu pilih gambarnya.' : 'Lihat gambar, pilih yang tepat.'}</p>` + (dengar ? '<button class="tab" data-putar>🔊 Putar</button>' : `<div style="max-width:240px">${gambar(s[2])}</div>`)
+    + `<div class="petak">${opsi.map(o => `<button class="ubin" data-jawab="${kata.indexOf(o)}">${dengar ? gambar(o[2]) : o[0]}</button>`).join('')}</div><p id="umpan" role="status"></p>`;
+  if (dengar) ucap(s[0]);
+}
+document.addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return; const d = b.dataset;
+  if (d.sem) { sem = +d.sem; $('isi').innerHTML = ''; daftar(); }
+  else if (d.unit) buka(+d.unit);
+  else if (d.kata) ucap(kata[d.kata][0] + '. ' + (kata[d.kata][3] !== kata[d.kata][0] ? kata[d.kata][3] : ''));
+  else if ('kenal' in d) { const n = $('nama').value.trim(); if (!n) return; const t = `Hi, I am ${n}. My name is ${n}.`; $('kalimat').textContent = t; ucap(t); }
+  else if ('mulai' in d) { const u = U[aktif], tulis = u[5] ? acak(u[5].split(';')) : []; let lihat = u[6] ? [] : acak(kata).slice(0, 6); if (!u[6] && lihat.length < 4) lihat = [...lihat, ...acak(kata)]; soal = [...lihat, ...tulis]; no = 0; skor = 0; tampil(); }
+  else if ('cerita' in d) ucap(U[aktif][7]);
+  else if ('putar' in d) ucap(soal[no][0]);
+  else if (d.isian) {
+    const benar = soal[no].split('|')[1]; if (d.isian === benar) skor++;
+    $('umpan').textContent = d.isian === benar ? '✅ Great!' : '💪 Jawabannya: ' + benar;
+    document.querySelectorAll('[data-isian]').forEach(x => x.disabled = true);
+    const sekarang = soal; setTimeout(() => { if (soal === sekarang && $('latihan')) { no++; tampil(); } }, 1500);
+  }
+  else if (d.jawab) {
+    const benar = kata[d.jawab] === soal[no]; if (benar) skor++;
+    $('umpan').textContent = benar ? '✅ Great!' : '💪 Jawabannya: ' + soal[no][0];
+    document.querySelectorAll('[data-jawab]').forEach(x => x.disabled = true);
+    const sekarang = soal; setTimeout(() => { if (soal === sekarang && $('latihan')) { no++; tampil(); } }, 1500);
+  }
+});
+daftar();
+</script><script src="menu.js"></script></body></html>

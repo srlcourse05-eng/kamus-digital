@@ -12,7 +12,7 @@ const KELAS = {
 };
 const $ = id => document.getElementById(id);
 const n = Math.min(6, Math.max(1, parseInt(new URLSearchParams(location.search).get('kelas')) || 1));
-if (n <= 5) location.replace(`kelas${n}.html`);
+if (n <= 6) location.replace(`kelas${n}.html`);
 const semua = KELAS[n].flatMap(t => t[2].split(';').map(x => x.split('|')));
 const acak = a => a.map(x => [Math.random(), x]).sort((p, q) => p[0] - q[0]).map(p => p[1]);
 const gambar = g => g[0] === '#' ? `<div class="gbr"><div style="width:90px;height:90px;border-radius:20px;background:${g}"></div></div>` : +g ? `<div class="gbr">${'<span class="titik"></span>'.repeat(+g)}</div>` : `<img class="gbr" src="img/${g}.svg" alt="ilustrasi">`;
