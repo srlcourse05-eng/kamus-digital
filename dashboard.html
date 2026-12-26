@@ -1,0 +1,11 @@
+<!DOCTYPE html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>MY ENGLISH WORLD</title><link rel="stylesheet" href="tema.css"></head><body>
+<header style="background:linear-gradient(120deg,#2563eb,#7c3aed);color:#fff;text-align:center;padding:28px 16px"><h1>MY ENGLISH WORLD</h1><p>Digital Dictionary &amp; Interactive Learning Platform</p><p><i>Learn English Every Day, Grow with Confidence.</i></p></header>
+<main class="wadah"><h2>Halo! Kamu kelas berapa?</h2><div class="petak" id="kelas"></div><h2>Mau belajar apa hari ini?</h2><div class="petak" id="menu"></div></main>
+<script src="gambar3d.js"></script>
+<script src="kelas3d.js"></script>
+<script>
+const ubin = ([url, gambar, judul, ket]) => `<a class="ubin" href="${url}"><div class="gbr">${emo(gambar)}</div>${judul}<br><small>${ket}</small></a>`;
+document.getElementById('kelas').innerHTML = [['apple', 'Huruf, angka, warna'], ['cat', 'Keluarga, hewan, makanan'], ['run', 'Kegiatan, waktu, hobi'], ['house', 'Rutinitas, tempat'], ['mountain', 'Past, future, perbandingan'], ['library', 'Percakapan, bacaan']]
+  .map(([g, k], i) => ubin([`belajar.html?kelas=${i + 1}`, g, 'Kelas ' + (i + 1), k])).join('');
+document.getElementById('menu').innerHTML = [['kamus.html', 'book', 'Kamus Bergambar', 'Cari kata dan dengar'], ['grammar.html', 'study', 'Grammar', 'Pola dan contoh'], ['kuis.html', 'read', 'Latihan & Bacaan', 'Reading, Listening'], ['tulis.html', 'write', 'Writing & Speaking', 'Tulis dan ucapkan'], ['akun.html', 'grandmother', 'Nilai & Profil', 'Masuk dan lihat nilai']].map(ubin).join('');
+</script><script src="menu.js"></script></body></html>

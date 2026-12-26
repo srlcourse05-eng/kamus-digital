@@ -1,6 +1,7 @@
 <!DOCTYPE html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Kelas 5 – MY ENGLISH WORLD</title><link rel="stylesheet" href="tema.css">
 <style>.tab{margin:4px;padding:10px 18px;border-radius:20px;border:2px solid #2563eb;background:#fff;font:700 1rem inherit;cursor:pointer}.tab.on{background:#2563eb;color:#fff}.apel{width:22px;height:22px}div.gbr{height:auto;min-height:110px}input{font:inherit;padding:10px;border-radius:12px;border:2px solid #c7d2fe}</style></head><body>
 <main class="wadah"><h1>Kelas 5</h1><div id="semester"></div><div class="petak" id="unit"></div><div id="isi"></div></main>
+<script src="config.js"></script>
 <script src="gambar3d.js"></script>
 <script src="kelas3d.js"></script>
 <script>
@@ -28,6 +29,7 @@ function tampil() {
   const s = soal[no];
   if (!s) {
     const b = skor === soal.length ? 3 : skor >= soal.length / 2 ? 2 : 1;
+    kirimProgres('Kelas 5 · ' + U[aktif][1], skor, soal.length);
     bintang[aktif] = Math.max(b, bintang[aktif] || 0); try { localStorage.setItem('bintang5', JSON.stringify(bintang)); } catch {}
     daftar(); $('latihan').innerHTML = `<h3>${'⭐'.repeat(b)} ${skor} dari ${soal.length} benar</h3><button class="tab" data-mulai>Main lagi</button>`; return;
   }

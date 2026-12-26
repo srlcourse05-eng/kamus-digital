@@ -6,7 +6,7 @@ body{margin:0;font-family:system-ui,sans-serif;background:#f4f8ff;color:#172554}
 main{max-width:720px;margin:auto;padding:16px}button,select,input[type=text]{font:inherit;padding:10px 14px;border:2px solid #c7d2fe;border-radius:12px;background:#fff;color:#172554;margin:4px 4px 4px 0}button{cursor:pointer;font-weight:700}
 fieldset{background:#fff;border:0;border-radius:16px;padding:16px;margin:12px 0;box-shadow:0 4px 14px #1e3a8a1a}label{display:block;padding:6px 0}
 </style><link rel="stylesheet" href="tema.css"></head><body>
-<header><h1>Latihan Soal</h1><a href="index.html">← Dashboard</a> · <a href="akun.html">Masuk akun</a></header>
+<header><h1>Latihan Soal</h1><a href="dashboard.html">← Dashboard</a></header>
 <main><select id="kls" aria-label="Kelas"><option value="4">Kelas 4</option><option value="5">Kelas 5</option><option value="1">Kelas 1</option><option value="2">Kelas 2</option><option value="3">Kelas 3</option><option value="6">Kelas 6</option></select>
 <select id="materi" aria-label="Jenis latihan"><option value="">Latihan acak</option></select>
 <button id="mulai">Mulai latihan</button><p id="info" role="status"></p><div id="bacaan"></div><div id="isi"></div><button id="kirim" hidden>Kumpulkan jawaban</button></main>
@@ -69,7 +69,7 @@ $('kirim').onclick = async () => {
     const r = await panggil(API_URL, { method: 'POST', body: JSON.stringify({ sesi, jawaban, token: ambilToken() }) });
     r.hasil.forEach(h => { const i = soal.findIndex(s => s.id === h.id); $('h' + i).textContent = (h.benar ? '✅ Benar! ' : '💪 Jawaban: ' + h.kunci + '. ') + h.bahas; });
     const n = r.hasil.filter(h => h.benar).length;
-    $('info').textContent = `⭐ Nilai ${Math.round(n / r.hasil.length * 100)} (${n} dari ${r.hasil.length} benar) · ${r.tersimpan ? 'Nilai tersimpan' : 'Belum masuk akun, nilai tidak disimpan'}`;
+    $('info').textContent = `⭐ Nilai ${Math.round(n / r.hasil.length * 100)} (${n} dari ${r.hasil.length} benar) · ${r.tersimpan ? 'Nilai tersimpan' : 'Nilai tidak tersimpan, masuk ulang'}`;
     $('kirim').hidden = true; if ($('naskah')) $('naskah').hidden = false; scrollTo(0, 0);
   } catch (e) { $('info').textContent = e.message; $('kirim').disabled = false; }
 };

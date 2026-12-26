@@ -1,9 +1,43 @@
-<!DOCTYPE html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>MY ENGLISH WORLD</title><link rel="stylesheet" href="tema.css"></head><body>
-<header style="background:linear-gradient(120deg,#2563eb,#7c3aed);color:#fff;text-align:center;padding:28px 16px"><h1>MY ENGLISH WORLD</h1><p>Digital Dictionary &amp; Interactive Learning Platform</p><p><i>Learn English Every Day, Grow with Confidence.</i></p></header>
-<main class="wadah"><h2>Halo! Kamu kelas berapa?</h2><div class="petak" id="kelas"></div><h2>Mau belajar apa hari ini?</h2><div class="petak" id="menu"></div></main>
+<!DOCTYPE html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>KAMUS DIGITAL – S.R.L Course</title><link rel="stylesheet" href="tema.css">
+<style>body{min-height:100vh;display:flex;flex-direction:column;background:linear-gradient(160deg,#dbeafe,#ede9fe)}header.atas{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:12px 16px}
+.merek{display:flex;align-items:center;gap:10px;font-weight:800;font-size:1.1rem}.merek img{height:52px}.lencana{width:52px;height:52px;border-radius:14px;background:linear-gradient(#3b82f6,#1e3a8a);color:#fff;display:grid;place-items:center;font-size:.85rem}
+main{flex:1;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:28px;padding:12px}main svg{width:min(440px,92vw)}
+.kotak{background:#fff;border-radius:24px;padding:24px;width:min(340px,92vw);box-shadow:0 14px 34px #1e3a8a33}h1{margin:0 0 8px;font-size:2.2rem;text-align:center;color:#1d4ed8;text-shadow:0 3px 0 #bfdbfe}
+input,select,button{font:inherit;width:100%;box-sizing:border-box;padding:12px;margin:6px 0;border-radius:14px;border:2px solid #c7d2fe;background:#fff}button{background:#2563eb;color:#fff;font-weight:700;cursor:pointer;border-color:#1d4ed8}
+#tombolGuru{width:auto;white-space:nowrap}dialog{border:0;border-radius:20px;width:min(320px,88vw)}</style></head><body>
+<header class="atas"><div class="merek"><img id="logo" src="img/logo.png" alt="Logo S.R.L Course" onerror="this.outerHTML='<span class=lencana>S.R.L</span>'">S.R.L Course</div><button id="tombolGuru">🔐 Login Guru</button></header>
+<main>
+<svg viewBox="0 0 440 340" role="img" aria-label="Anak-anak belajar dengan buku dan bola dunia">
+<defs><radialGradient id="g" cx=".35" cy=".3"><stop offset="0" stop-color="#bae6fd"/><stop offset="1" stop-color="#1d4ed8"/></radialGradient><linearGradient id="b" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#cbd5e1"/></linearGradient></defs>
+<ellipse cx="220" cy="312" rx="200" ry="18" fill="#1e3a8a" opacity=".15"/>
+<circle cx="220" cy="112" r="92" fill="url(#g)"/><path d="M160 70q30-30 62-12t-8 34t-18 40q-30-4-36-62M252 122q30-18 46 6q-10 36-40 48q-14-24-6-54" fill="#22c55e"/>
+<g font-family="Arial" font-weight="900" font-size="34"><text x="70" y="70" fill="#f59e0b">A</text><text x="345" y="60" fill="#ec4899">B</text><text x="375" y="140" fill="#16a34a">C</text><text x="42" y="150" fill="#7c3aed">★</text></g>
+<g id="anak"><path d="M62 290q4-70 48-70t48 70Z" fill="#f97316"/><circle cx="110" cy="188" r="36" fill="#f7c59f"/><path d="M73 186q0-44 38-42t36 40q-22-4-32-22q-14 20-42 24Z" fill="#3f2a14"/><circle cx="98" cy="192" r="4"/><circle cx="124" cy="192" r="4"/><path d="M98 208q13 12 26 0" stroke="#1f2937" stroke-width="4" fill="none" stroke-linecap="round"/></g>
+<path d="M330 200q-52-6-48 60h96q4-66-48-60Z" fill="#7c2d12"/><path d="M282 290q4-70 48-70t48 70Z" fill="#db2777"/><circle cx="330" cy="190" r="36" fill="#f7c59f"/><path d="M293 188q2-44 38-44t37 44q-24-4-36-22q-12 18-39 22Z" fill="#7c2d12"/><circle cx="318" cy="194" r="4"/><circle cx="344" cy="194" r="4"/><path d="M318 210q13 12 26 0" stroke="#1f2937" stroke-width="4" fill="none" stroke-linecap="round"/>
+<path d="M120 236q52-22 100 12q48-34 100-12v66q-52-18-100 12q-48-30-100-12Z" fill="#2563eb"/><path d="M130 232q48-18 90 14v60q-42-26-90-12ZM310 232q-48-18-90 14v60q42-26 90-12Z" fill="url(#b)"/><path d="M146 250l56 12M146 268l56 12M238 262l56-12M238 280l56-12" stroke="#64748b" stroke-width="5" stroke-linecap="round"/>
+</svg>
+<form class="kotak" id="siswa"><h1>KAMUS DIGITAL</h1><input id="nama" placeholder="Nama siswa" maxlength="30" autocomplete="name" required aria-label="Nama"><select id="kelas" required aria-label="Kelas"><option value="">Pilih kelas</option><option value="1">Kelas 1</option><option value="2">Kelas 2</option><option value="3">Kelas 3</option><option value="4">Kelas 4</option><option value="5">Kelas 5</option><option value="6">Kelas 6</option></select><button>Masuk</button><p id="info" role="status"></p></form>
+</main>
+<footer>S.R.L Course · Pembuat web: AHMAD SHOLEH, S.Pd.</footer>
+<dialog id="guru"><form id="formGuru"><h2>Login Guru</h2><input id="u" placeholder="Username" required><input id="p" type="password" placeholder="Password" required><button>Masuk</button><button type="button" id="batal">Batal</button><p id="infoGuru" role="status"></p></form></dialog>
+<script src="config.js"></script>
 <script>
-const ubin = ([url, gambar, judul, ket]) => `<a class="ubin" href="${url}"><img src="img/${gambar}.svg" alt="">${judul}<br><small>${ket}</small></a>`;
-document.getElementById('kelas').innerHTML = [['apple', 'Huruf, angka, warna'], ['cat', 'Keluarga, hewan, makanan'], ['run', 'Kegiatan, waktu, hobi'], ['house', 'Rutinitas, tempat'], ['mountain', 'Past, future, perbandingan'], ['library', 'Percakapan, bacaan']]
-  .map(([g, k], i) => ubin([`belajar.html?kelas=${i + 1}`, g, 'Kelas ' + (i + 1), k])).join('');
-document.getElementById('menu').innerHTML = [['kamus.html', 'book', 'Kamus Bergambar', 'Cari kata dan dengar'], ['grammar.html', 'study', 'Grammar', 'Pola dan contoh'], ['kuis.html', 'read', 'Latihan & Bacaan', 'Reading, Listening'], ['tulis.html', 'write', 'Writing & Speaking', 'Tulis dan ucapkan'], ['akun.html', 'grandmother', 'Nilai & Profil', 'Masuk dan lihat nilai']].map(ubin).join('');
-</script><script src="menu.js"></script></body></html>
+const $ = id => document.getElementById(id);
+async function masuk(data, info, simpan, tujuan, tombol) {
+  tombol.disabled = true; $(info).textContent = 'Memeriksa…';
+  try {
+    const r = await (await fetch(API_URL, { method: 'POST', body: JSON.stringify(data) })).json();
+    if (!r.ok) throw new Error(r.pesan);
+    sessionStorage.clear();
+    Object.entries({ ...simpan, token: r.token }).forEach(([k, v]) => sessionStorage.setItem(k, v));
+    location.href = tujuan;
+  } catch (e) {
+    $(info).textContent = e.message === 'Failed to fetch' ? 'Server tidak bisa dihubungi. Periksa internet atau config.js.' : e.message;
+    tombol.disabled = false;
+  }
+}
+$('siswa').onsubmit = e => { e.preventDefault(); const nama = $('nama').value.trim(), kelas = $('kelas').value; masuk({ aksi: 'siswa', nama, kelas }, 'info', { nama, kelas }, 'dashboard.html', e.submitter); };
+$('formGuru').onsubmit = e => { e.preventDefault(); masuk({ aksi: 'masuk', username: $('u').value, sandi: $('p').value }, 'infoGuru', { nama: 'Guru' }, 'akun.html', e.submitter); };
+$('tombolGuru').onclick = () => $('guru').showModal();
+$('batal').onclick = () => $('guru').close();
+</script></body></html>

@@ -7,10 +7,8 @@ main{max-width:720px;margin:auto;padding:16px}input,button,select{font:inherit;p
 .kotak{overflow-x:auto}table{width:100%;border-collapse:collapse;background:#fff}td,th{border:1px solid #c7d2fe;padding:6px;text-align:left}
 .grafik{display:flex;gap:6px;align-items:flex-end;height:130px}.grafik div{flex:1;max-width:48px;text-align:center}.grafik span{display:block;background:#2563eb;border-radius:6px 6px 0 0}
 </style><link rel="stylesheet" href="tema.css"></head><body>
-<header><h1>Akun & Nilai</h1><a href="index.html">← Dashboard</a> · <a href="kuis.html">Latihan Soal</a></header>
+<header><h1>Akun & Nilai</h1><a href="dashboard.html">← Dashboard</a></header>
 <main>
-<form id="siswa"><h3>Siswa</h3><input id="nama" placeholder="Nama panggilan" maxlength="30" required> <select id="kelas" required><option value="">Pilih kelas</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select> <button>Masuk</button></form>
-<form id="masuk"><h3>Guru</h3><input id="u" placeholder="Username" autocomplete="username" required> <input id="p" type="password" placeholder="Password" autocomplete="current-password" required> <button>Masuk</button></form>
 <section id="area" hidden><h2 id="halo"></h2><button id="keluar">Keluar</button> <a id="kelola" href="admin.html" hidden>⚙️ Kelola konten</a><div id="saring" hidden><input id="fNama" type="search" placeholder="Cari nama siswa" aria-label="Cari nama"> <input id="fKelas" type="number" min="1" max="6" placeholder="Kelas" aria-label="Kelas"> <label>Dari <input id="fDari" type="date"></label> <label>Sampai <input id="fSampai" type="date"></label> <button id="ekspor" type="button">Unduh CSV</button></div>
 <div id="ringkas"></div><div class="kotak" id="tabel"></div>
 <form id="ganti"><h3>Ganti password</h3><input id="lama" type="password" placeholder="Password lama" required> <input id="baru" type="password" placeholder="Password baru" required> <button>Simpan</button></form></section>
@@ -30,7 +28,7 @@ async function panggil(data) {
   $('info').textContent = '';
   return r;
 }
-const tampil = masuk => { $('area').hidden = !masuk; $('masuk').hidden = masuk; $('siswa').hidden = masuk; };
+const tampil = masuk => { $('area').hidden = !masuk; if (!masuk) keluarWeb(); };
 const jalankan = async f => { try { await f(); } catch (e) { $('info').textContent = e.message; } };
 async function muat() {
   const r = await panggil({ aksi: 'nilai' });
@@ -59,7 +57,7 @@ function laporan() {
     html += '<h3>Perlu dukungan (rata-rata di bawah 70)</h3>' + (perlu.length ? '<ul>' + perlu.map(a => `<li>${esc(a[0].nama)} (kelas ${esc(a[0].kelas)}): ${rata(a)} dari ${a.length} latihan</li>`).join('') + '</ul>' : '<p>Tidak ada.</p>');
   }
   $('ringkas').innerHTML = html;
-  $('tabel').innerHTML = '<table><tr><th>Waktu</th><th>Nama</th><th>Kelas</th><th>Soal kelas</th><th>Benar</th><th>Nilai</th></tr>' + data.map(n => `<tr><td>${esc(n.waktu)}</td><td>${esc(n.nama)}</td><td>${esc(n.kelas)}</td><td>${esc(n.soal)}</td><td>${esc(n.benar)}/${esc(n.total)}</td><td>${esc(n.nilai)}</td></tr>`).join('') + '</table>';
+  $('tabel').innerHTML = '<table><tr><th>Waktu</th><th>Nama</th><th>Kelas</th><th>Latihan</th><th>Benar</th><th>Nilai</th></tr>' + data.map(n => `<tr><td>${esc(n.waktu)}</td><td>${esc(n.nama)}</td><td>${esc(n.kelas)}</td><td>${esc(n.soal)}</td><td>${esc(n.benar)}/${esc(n.total)}</td><td>${esc(n.nilai)}</td></tr>`).join('') + '</table>';
 }
 function ekspor() {
   const sel = v => { let t = String(v ?? ''); if (/^[=+\-@\t\r]/.test(t)) t = "'" + t; return '"' + t.replace(/"/g, '""') + '"'; };
@@ -70,8 +68,6 @@ function ekspor() {
 }
 ['fNama', 'fKelas', 'fDari', 'fSampai'].forEach(i => $(i).oninput = laporan);
 $('ekspor').onclick = ekspor;
-$('masuk').onsubmit = e => { e.preventDefault(); jalankan(async () => { const r = await panggil({ aksi: 'masuk', username: $('u').value, sandi: $('p').value }); setToken(r.token); $('p').value = ''; await muat(); }); };
-$('siswa').onsubmit = e => { e.preventDefault(); jalankan(async () => { const r = await panggil({ aksi: 'siswa', nama: $('nama').value, kelas: $('kelas').value }); setToken(r.token); await muat(); }); };
 $('keluar').onclick = () => jalankan(async () => { await panggil({ aksi: 'keluar' }); setToken(''); semua = []; $('tabel').innerHTML = $('ringkas').innerHTML = ''; tampil(false); });
 $('ganti').onsubmit = e => { e.preventDefault(); jalankan(async () => { await panggil({ aksi: 'ganti', lama: $('lama').value, baru: $('baru').value }); setToken(''); e.target.reset(); tampil(false); $('info').textContent = 'Password diganti. Silakan masuk lagi.'; }); };
 if (token) jalankan(muat);
