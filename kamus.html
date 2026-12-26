@@ -49,8 +49,8 @@ function urlGambar(u) {
 const ALIAS = { 'plane': 'airplane', 't-shirt': 'tshirt', 'refrigerator': 'fridge', 'television': 'tv', 'eye': 'eyes', 'ear': 'ears', 'juice': 'juice', 'egg': 'egg', 'ice cream': 'icecream', 'classroom': 'classroom' };
 const sumberGambar = w => urlGambar(w.GambarURL) || src3d(w);
 const WARNA = { red: '#dc2626', blue: '#2563eb', yellow: '#facc15', green: '#16a34a', black: '#111827', white: '#ffffff', brown: '#92400e', purple: '#7c3aed', pink: '#f472b6', gray: '#9ca3af' };
-const KELOMPOK = [['Diri Sendiri & Keseharian', ['Body & Health', 'Family & People', 'Clothing', 'Daily Routines']], ['Rumah & Makanan', ['Home', 'Food & Drink']], ['Sekolah, Pekerjaan & Kota', ['School', 'Jobs', 'Places', 'Transportation']], ['Alam, Waktu & Konsep Dasar', ['Animals & Plants', 'Nature & Weather', 'Numbers, Time & Shapes', 'Basic Words']], ['Hobi & Olahraga', ['Sports', 'Hobbies']]];
-const LAMA = { 'Food and Drinks': 'Food & Drink', 'Fruits and Vegetables': 'Food & Drink', 'Family Members': 'Family & People', 'Animals': 'Animals & Plants', 'School Objects': 'School', 'House and Furniture': 'Home', 'Colors': 'Numbers, Time & Shapes', 'Numbers': 'Numbers, Time & Shapes', 'Jobs and Professions': 'Jobs', 'Nature': 'Nature & Weather', 'Weather': 'Nature & Weather', 'Sports and Hobbies': 'Sports', 'Technology': 'Hobbies', 'Expressions and Greetings': 'Basic Words', 'Verbs': 'Basic Words' };
+const KELOMPOK = [['Diri Sendiri & Keseharian', ['Body & Health', 'Family & People', 'Clothing', 'Daily Routines']], ['Rumah & Makanan', ['Home', 'Food & Drink']], ['Sekolah, Pekerjaan & Kota', ['School', 'Jobs', 'Places', 'Transportation']], ['Alam, Waktu & Konsep Dasar', ['Animals & Plants', 'Nature & Weather', 'Numbers, Time & Shapes', 'Basic Words']], ['Hobi & Olahraga', ['Sports', 'Hobbies']], ['Kata Kerja', ['Verbs']]];
+const LAMA = { 'Food and Drinks': 'Food & Drink', 'Fruits and Vegetables': 'Food & Drink', 'Family Members': 'Family & People', 'Animals': 'Animals & Plants', 'School Objects': 'School', 'House and Furniture': 'Home', 'Colors': 'Numbers, Time & Shapes', 'Numbers': 'Numbers, Time & Shapes', 'Jobs and Professions': 'Jobs', 'Nature': 'Nature & Weather', 'Weather': 'Nature & Weather', 'Sports and Hobbies': 'Sports', 'Technology': 'Hobbies', 'Expressions and Greetings': 'Basic Words', 'Verbs': 'Verbs' };
 const kosong = '';
 const gambar = w => sumberGambar(w) ? `<img class="pic pic3d" loading="lazy" src="${esc(sumberGambar(w))}" alt="${esc(w.AltText || 'Gambar ' + w.English)}" data-kata="${esc(w.English)}" onerror="gagal(this)">` : '';
 function ucap(teks, audio) {
@@ -62,12 +62,13 @@ function ucap(teks, audio) {
 const SUB = ['Angka', 'Hari', 'Bulan', 'Waktu', 'Bentuk', 'Warna', 'Ukuran'];
 const JENIS = { noun: 'Kata benda', verb: 'Kata kerja', adjective: 'Kata sifat', pronoun: 'Kata ganti', preposition: 'Kata depan', adverb: 'Kata keterangan', conjunction: 'Kata hubung', expression: 'Ungkapan', number: 'Angka' };
 const bagian = w => {
+  if (w.Kategori === 'Verbs') return 'Kata kerja · ' + w.English[0].toUpperCase();
   if (w.Kategori !== 'Numbers, Time & Shapes') return w.Kategori + ' · ' + (JENIS[w.JenisKata] || w.JenisKata);
   const e = w.English, k = e.toLowerCase();
   return w.JenisKata === 'number' ? 'Angka' : HARI.includes(e) ? 'Hari' : BULAN.includes(e) ? 'Bulan' : WRN[k] ? 'Warna' : BENTUK[k] ? 'Bentuk' : w.JenisKata === 'adjective' ? 'Ukuran' : 'Waktu';
 };
 const KATEGORI_URUT = KELOMPOK.flatMap(g => g[1]);
-const urutan = w => KATEGORI_URUT.indexOf(w.Kategori) * 100000 + (w.Kategori === 'Numbers, Time & Shapes' ? SUB.indexOf(bagian(w)) * 10000 : Object.keys(JENIS).indexOf(w.JenisKata) * 10000) + data.indexOf(w);
+const urutan = w => w.Kategori === 'Verbs' ? 9e6 + w.English.toLowerCase().charCodeAt(0) * 1000 + (w.English.toLowerCase().charCodeAt(1) || 0) : KATEGORI_URUT.indexOf(w.Kategori) * 100000 + (w.Kategori === 'Numbers, Time & Shapes' ? SUB.indexOf(bagian(w)) * 10000 : Object.keys(JENIS).indexOf(w.JenisKata) * 10000) + data.indexOf(w);
 function tersaring() {
   const q = $('q').value.trim().toLowerCase();
   return data.filter(w => (!q || depan(w).toLowerCase().includes(q))
