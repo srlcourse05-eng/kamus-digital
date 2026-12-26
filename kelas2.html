@@ -1,0 +1,65 @@
+<!DOCTYPE html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Kelas 2 – MY ENGLISH WORLD</title><link rel="stylesheet" href="tema.css">
+<style>.tab{margin:4px;padding:10px 18px;border-radius:20px;border:2px solid #2563eb;background:#fff;font:700 1rem inherit;cursor:pointer}.tab.on{background:#2563eb;color:#fff}.apel{width:22px;height:22px}div.gbr{height:auto;min-height:110px}input{font:inherit;padding:10px;border-radius:12px;border:2px solid #c7d2fe}</style></head><body>
+<main class="wadah"><h1>Kelas 2</h1><div id="semester"></div><div class="petak" id="unit"></div><div id="isi"></div></main>
+<script>
+// [semester, judul, gambar sampul, penjelasan, "Inggris|arti|gambar|contoh;..."]
+const U = [[1, "Unit 1: Do you like apple?", "apple", "Buah kesukaan", "Do you like apples?|Apakah kamu suka apel?|apple|Do you like apples?;Yes, I do.|Ya, saya suka.|yes|Yes, I do.;No, I don't.|Tidak, saya tidak suka.|no|No, I don't.;Do you like bananas?|Apakah kamu suka pisang?|banana|Do you like bananas?;Do you like mangoes?|Apakah kamu suka mangga?|mango|Do you like mangoes?"], [1, "Unit 2: My father likes watermelon", "watermelon", "like untuk I, likes untuk ayah, ibu, he, she", "I like apples.|Saya suka apel.|apple|I like apples.;My father likes watermelon.|Ayahku suka semangka.|father|My father likes watermelon.;My mother likes mangoes.|Ibuku suka mangga.|mother|My mother likes mangoes.;My sister likes bananas.|Saudariku suka pisang.|sister|My sister likes bananas.", "I ___ apples.|like|likes;My father ___ watermelon.|likes|like;My mother ___ mangoes.|likes|like;We ___ bananas.|like|likes;She ___ apples.|likes|like", 1], [1, "Unit 3: Where is my pen?", "pen", "Benda kelas. Satu: There is. Banyak: There are.", "pen|pulpen|pen|There is a pen.;ruler|penggaris|ruler|There is a ruler.;bag|tas|bag|There is a bag.;eraser|penghapus|eraser|There is an eraser.;pens|banyak pulpen|3xpen|There are three pens.;rulers|banyak penggaris|2xruler|There are two rulers.", "There ___ a pen.|is|are;There ___ two bags.|are|is;There ___ an eraser.|is|are;There ___ three rulers.|are|is"], [1, "Unit 4: How many books?", "book", "Angka 11–20 dan How many…?", "eleven|11|11xbook|There are eleven books.;twelve|12|12xbook|There are twelve books.;thirteen|13|13xbook|There are thirteen books.;fourteen|14|14xbook|There are fourteen books.;fifteen|15|15xbook|There are fifteen books.;sixteen|16|16xbook|There are sixteen books.;seventeen|17|17xbook|There are seventeen books.;eighteen|18|18xbook|There are eighteen books.;nineteen|19|19xbook|There are nineteen books.;twenty|20|20xbook|There are twenty books.", "How ___ books are there?|many|much;There ___ twelve books.|are|is"], [1, "Unit 5: Where is my pencil?", "in", "in = di dalam, on = di atas, under = di bawah", "in|di dalam|in|The pencil is in the box.;on|di atas|on|The pencil is on the box.;under|di bawah|under|The pencil is under the table."], [2, "Unit 6: It is my family", "mother", "my = milikku, your = milikmu, his = milik dia (laki-laki), her = milik dia (perempuan)", "my|milikku|boy|This is my family.;your|milikmu|girl|Is this your friend?;his|miliknya (laki-laki)|brother|His name is Dito.;her|miliknya (perempuan)|sister|Her name is Sinta.", "I have a bag. It is ___ bag.|my|his;He is a boy. ___ name is Budi.|His|Her;She is a girl. ___ name is Ani.|Her|His;You have a pen. It is ___ pen.|your|my", 1], [2, "Unit 7: She is my sister", "tall", "Ciri fisik orang", "tall|tinggi|tall|My brother is tall.;short|pendek|short|My sister is short.;big|besar|big|The ball is big.;small|kecil|small|The ball is small."], [2, "Unit 8: The elephant is big", "elephant", "Hewan dan sifatnya", "elephant|gajah|elephant|The elephant is big.;lion|singa|lion|The lion is strong.;cat|kucing|cat|The cat is small.;cow|sapi|cow|The cow is fat.;monkey|monyet|monkey|The monkey is funny.", "The elephant is ___.|big|small;The cat is ___.|small|big"], [2, "Unit 9: The giraffe is tall", "giraffe", "Bagian tubuh dan ciri hewan", "head|kepala|head|This is my head.;eyes|mata|eyes|I have two eyes.;ears|telinga|ears|An elephant has big ears.;nose|hidung|nose|This is my nose.;mouth|mulut|mouth|This is my mouth.;hand|tangan|hand|This is my hand.;leg|kaki|leg|A giraffe has long legs.;giraffe|jerapah|giraffe|The giraffe is tall."], [2, "Unit 10: Yummy fried chicken", "chicken", "Makanan, minuman, dan kesukaan", "fried chicken|ayam goreng|chicken|I like fried chicken.;rice|nasi|rice|I like rice.;noodles|mi|noodles|I like noodles.;bread|roti|bread|I like bread.;milk|susu|milk|I like milk.;tea|teh|tea|I like tea.;water|air putih|water|I drink water.", "What is your favorite food? My favorite food ___ fried chicken.|is|are"]];
+const $ = id => document.getElementById(id);
+const gambar = g => g[0] === '#' ? `<div class="gbr"><div style="width:90px;height:90px;border-radius:20px;background:${g}"></div></div>` : /^\d+x/.test(g) ? `<div class="gbr">${`<img class="apel" src="img/${g.split('x')[1]}.svg" alt="">`.repeat(parseInt(g))}</div>` : `<img class="gbr" src="img/${g}.svg" alt="ilustrasi">`;
+const acak = a => a.map(x => [Math.random(), x]).sort((p, q) => p[0] - q[0]).map(p => p[1]);
+const ucap = t => { if (!window.speechSynthesis) return; speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(t); u.lang = 'en-US'; u.rate = .75; speechSynthesis.speak(u); };
+let bintang = {}; try { bintang = JSON.parse(localStorage.getItem('bintang2')) || {}; } catch {}
+let sem = 1, aktif, kata, soal, no, skor;
+function daftar() {
+  $('semester').innerHTML = [1, 2].map(s => `<button class="tab${s === sem ? ' on' : ''}" data-sem="${s}">Semester ${s} (${s === 1 ? 'Ganjil' : 'Genap'})</button>`).join('');
+  $('unit').innerHTML = U.map((u, i) => u[0] !== sem ? '' : `<button class="ubin" data-unit="${i}">${gambar(u[2])}${u[1]}<br><small>${u[3]}</small><br>${'⭐'.repeat(bintang[i] || 0)}</button>`).join('');
+}
+function buka(i) {
+  aktif = i; const u = U[i];
+  kata = u[4].split(';').map(x => x.split('|'));
+  $('isi').innerHTML = `<h2>${u[1]}</h2><p>${u[3]}. Tekan gambar untuk mendengar.</p><div class="petak">${kata.map((k, j) => `<button class="ubin" data-kata="${j}">${gambar(k[2])}${k[0]}<br><small>${k[1]}</small>${k[3] !== k[0] ? `<br><i>${k[3]}</i>` : ''}</button>`).join('')}</div>`
+    + (u[1] === 'Self Introduction' ? '<h3>Sekarang giliranmu</h3><input id="nama" maxlength="20" placeholder="Namamu" aria-label="Namamu"> <button class="tab" data-kenal>🔊 Perkenalkan</button><p id="kalimat"></p>' : '')
+    + '<h2>Latihan</h2><div id="latihan"><button class="tab" data-mulai>Mulai latihan</button></div>';
+  $('isi').scrollIntoView();
+}
+function tampil() {
+  const s = soal[no];
+  if (!s) {
+    const b = skor === soal.length ? 3 : skor >= soal.length / 2 ? 2 : 1;
+    bintang[aktif] = Math.max(b, bintang[aktif] || 0); try { localStorage.setItem('bintang2', JSON.stringify(bintang)); } catch {}
+    daftar(); $('latihan').innerHTML = `<h3>${'⭐'.repeat(b)} ${skor} dari ${soal.length} benar</h3><button class="tab" data-mulai>Main lagi</button>`; return;
+  }
+  if (typeof s === 'string') {
+    const [q, benar, salah] = s.split('|');
+    $('latihan').innerHTML = `<p>Soal ${no + 1}/${soal.length}: Pilih kata yang tepat.</p><h3>${q}</h3><div class="petak">${acak([benar, salah]).map(o => `<button class="ubin" data-isian="${o}">${o}</button>`).join('')}</div><p id="umpan" role="status"></p>`;
+    return;
+  }
+  const dengar = no % 2 === 1;
+  const opsi = acak([s, ...acak(kata.filter(k => k !== s)).slice(0, 2)]);
+  $('latihan').innerHTML = `<p>Soal ${no + 1}/${soal.length}: ${dengar ? 'Dengarkan, lalu pilih gambarnya.' : 'Lihat gambar, pilih yang tepat.'}</p>` + (dengar ? '<button class="tab" data-putar>🔊 Putar</button>' : `<div style="max-width:240px">${gambar(s[2])}</div>`)
+    + `<div class="petak">${opsi.map(o => `<button class="ubin" data-jawab="${kata.indexOf(o)}">${dengar ? gambar(o[2]) : o[0]}</button>`).join('')}</div><p id="umpan" role="status"></p>`;
+  if (dengar) ucap(s[0]);
+}
+document.addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return; const d = b.dataset;
+  if (d.sem) { sem = +d.sem; $('isi').innerHTML = ''; daftar(); }
+  else if (d.unit) buka(+d.unit);
+  else if (d.kata) ucap(kata[d.kata][0] + '. ' + (kata[d.kata][3] !== kata[d.kata][0] ? kata[d.kata][3] : ''));
+  else if ('kenal' in d) { const n = $('nama').value.trim(); if (!n) return; const t = `Hi, I am ${n}. My name is ${n}.`; $('kalimat').textContent = t; ucap(t); }
+  else if ('mulai' in d) { const u = U[aktif], tulis = u[5] ? acak(u[5].split(';')) : []; let lihat = u[6] ? [] : acak(kata).slice(0, 6); if (!u[6] && lihat.length < 4) lihat = [...lihat, ...acak(kata)]; soal = [...lihat, ...tulis]; no = 0; skor = 0; tampil(); }
+  else if ('putar' in d) ucap(soal[no][0]);
+  else if (d.isian) {
+    const benar = soal[no].split('|')[1]; if (d.isian === benar) skor++;
+    $('umpan').textContent = d.isian === benar ? '✅ Great!' : '💪 Jawabannya: ' + benar;
+    document.querySelectorAll('[data-isian]').forEach(x => x.disabled = true);
+    const sekarang = soal; setTimeout(() => { if (soal === sekarang && $('latihan')) { no++; tampil(); } }, 1500);
+  }
+  else if (d.jawab) {
+    const benar = kata[d.jawab] === soal[no]; if (benar) skor++;
+    $('umpan').textContent = benar ? '✅ Great!' : '💪 Jawabannya: ' + soal[no][0];
+    document.querySelectorAll('[data-jawab]').forEach(x => x.disabled = true);
+    const sekarang = soal; setTimeout(() => { if (soal === sekarang && $('latihan')) { no++; tampil(); } }, 1500);
+  }
+});
+daftar();
+</script><script src="menu.js"></script></body></html>
