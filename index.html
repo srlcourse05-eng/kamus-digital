@@ -23,6 +23,12 @@ input,select,button{font:inherit;width:100%;box-sizing:border-box;padding:12px;m
 <script src="config.js"></script>
 <script>
 const $ = id => document.getElementById(id);
+// Halaman awal selalu memulai sesi baru.
+addEventListener('pageshow', () => {
+  try { sessionStorage.clear(); [1, 2, 3, 4, 5, 6].map(k => 'bintang' + k).concat('riw', 'fav').forEach(k => localStorage.removeItem(k)); } catch {}
+  document.querySelectorAll('button').forEach(b => b.disabled = false);
+  document.querySelectorAll('form').forEach(f => f.reset());
+});
 async function masuk(data, info, simpan, tujuan, tombol) {
   tombol.disabled = true; $(info).textContent = 'Memeriksa…';
   try {

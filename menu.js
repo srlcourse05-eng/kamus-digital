@@ -1,12 +1,19 @@
 function ambil(k) { try { return sessionStorage.getItem(k) || ''; } catch { return ''; } }
-function keluarWeb() { try { sessionStorage.clear(); } catch {} location.replace('index.html'); }
+function hapusProgres() {
+  try { sessionStorage.clear(); [1, 2, 3, 4, 5, 6].map(k => 'bintang' + k).concat('riw', 'fav').forEach(k => localStorage.removeItem(k)); } catch {}
+}
+function keluarWeb() { hapusProgres(); location.replace('index.html'); }
 function kirimProgres(materi, benar, total) {
   if (typeof API_URL === 'undefined') return;
   fetch(API_URL, { method: 'POST', body: JSON.stringify({ aksi: 'progres', token: ambil('token'), materi, benar, total }) }).catch(() => {});
 }
 (() => {
   const berkas = location.pathname.split('/').pop() || 'index.html';
-  if (!ambil('token')) { location.replace('index.html'); return; }
+  // Dibuka langsung dari link (bukan dari dalam web) = mulai lagi dari halaman awal.
+  const jenis = performance.getEntriesByType('navigation')[0]?.type;
+  const dariDalam = document.referrer.startsWith(location.href.slice(0, location.href.lastIndexOf('/') + 1));
+  if (!ambil('token') || (jenis === 'navigate' && !dariDalam)) { hapusProgres(); location.replace('index.html'); return; }
+  addEventListener('pageshow', () => { if (!ambil('token')) location.replace('index.html'); });
   const kelas = (berkas.match(/^kelas([1-6])/) || [])[1];
   const hal = kelas ? 'belajar.html' : berkas;
   const nav = document.createElement('nav');
